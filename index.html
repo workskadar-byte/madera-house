@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Madera House | Private Resort · Kragujevac</title>
+<meta name="claude:search" content="Luksuzni prezentacioni sajt privatnog resorta za događaje, sa 3D scenom koja se menja dok se skroluje. Prikazuje noćni paviljon, bazen, girlande i palme, prekidač leto/zima, galeriju fotografija i formu za pripremu upita za rezervaciju. Zlatno-crni dizajn, srpski jezik; sličan filmskom landing sajtu hotela.">
+<meta name="description"content="Madera House — Private Resort u Kragujevcu. Ekskluzivan ambijent za venčanja, rođendane, privatne proslave i poslovne događaje. 4 km od centra grada. Otvoreni tokom cele godine.">
+<meta name="theme-color" content="#0a0806">
+<meta property="og:title" content="Madera House | Private Resort">
+<meta property="og:description" content="An exclusive setting for remarkable moments. Kragujevac, Srbija.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0806'/%3E%3Cpath d='M32 56V30M32 30c-6-9-14-9-20-4M32 30c6-9 14-9 20-4M32 30c-3-11-9-14-15-14M32 30c3-11 9-14 15-14M32 30V12' stroke='%23c9a45c' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+} }
+</script>
+<style>
+:root{
+  --bg:#0a0806; --ink:#f3ead8; --mute:rgba(243,234,216,.62); --gold:#c9a45c; --gold2:#ecd8a4; --line:rgba(201,164,92,.28);
+  --serif:'Cormorant Garamond','Times New Roman',serif; --sans:'Jost','Helvetica Neue',Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--gold);color:#120c06}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;background:radial-gradient(120% 90% at 50% 100%,#6b3a22 0%,#1a1018 45%,#07070d 100%)}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(4,3,2,.55) 100%)}
+.grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-5%,-2%)}80%{transform:translate(4%,4%)}100%{transform:translate(0,0)}}
+
+/* preloader */
+#pre{position:fixed;inset:0;z-index:100;background:#080604;display:grid;place-items:center;transition:transform 1.3s var(--ease),opacity .6s;}
+#pre.done{transform:translateY(-100%)}
+#pre .in{text-align:center}
+#pre svg{width:84px;height:84px;margin:0 auto 22px;display:block}
+#pre svg path{stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:140;stroke-dashoffset:140;animation:draw 2.2s var(--ease) forwards}
+#pre svg path:nth-child(2){animation-delay:.15s}#pre svg path:nth-child(3){animation-delay:.3s}#pre svg path:nth-child(4){animation-delay:.45s}#pre svg path:nth-child(5){animation-delay:.6s}#pre svg path:nth-child(6){animation-delay:.75s}
+@keyframes draw{to{stroke-dashoffset:0}}
+#pre .brand{font-family:var(--serif);font-size:clamp(28px,5vw,44px);letter-spacing:.42em;text-indent:.42em;font-weight:400;color:var(--gold2);opacity:0;animation:fadeUp 1.4s .5s var(--ease) forwards}
+#pre .sub{font-size:11px;letter-spacing:.5em;text-indent:.5em;text-transform:uppercase;color:var(--mute);margin-top:6px;opacity:0;animation:fadeUp 1.4s .8s var(--ease) forwards}
+#pre .bar{width:180px;height:1px;background:rgba(201,164,92,.2);margin:34px auto 0;position:relative;overflow:hidden}
+#pre .bar i{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s linear}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* nav */
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:26px clamp(20px,4vw,56px);transition:background .5s,padding .5s,transform .6s var(--ease)}
+nav.top.scrolled{background:linear-gradient(180deg,rgba(8,6,4,.92) 0%,rgba(8,6,4,.78) 70%,rgba(8,6,4,0));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding-top:14px;padding-bottom:20px}
+.logo{font-family:var(--serif);font-size:22px;letter-spacing:.34em;color:var(--gold2);font-weight:500;display:flex;align-items:center;gap:12px}
+.logo svg{width:26px;height:26px}
+.logo svg path{stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round}
+.logo small{display:block;font-family:var(--sans);font-size:8.5px;letter-spacing:.5em;color:var(--mute);margin-top:-2px;font-weight:400}
+.links{display:flex;gap:clamp(18px,2.6vw,40px);align-items:center}
+.links a{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink);opacity:.78;position:relative;transition:opacity .3s}
+.links a:not(.btn):after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.links a:not(.btn):hover{opacity:1}.links a:not(.btn):hover:after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:15px 30px;border:1px solid var(--gold);color:var(--gold2)!important;font-size:11px;letter-spacing:.3em;text-transform:uppercase;position:relative;overflow:hidden;cursor:pointer;background:rgba(10,8,6,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:1!important;transition:color .5s var(--ease),transform .4s var(--ease)}
+.btn:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#c9a45c,#ecd8a4);transform:translateY(101%);transition:transform .6s var(--ease);z-index:-1}
+.btn:hover{color:#120c06!important}.btn:hover:before{transform:none}
+.btn.solid{background:linear-gradient(110deg,#c9a45c,#ecd8a4);color:#120c06!important;border-color:transparent}
+.btn.solid:before{background:#fff;}
+.btn span{position:relative;z-index:1}
+.btn .arr{width:22px;height:1px;background:currentColor;position:relative;display:inline-block;transition:width .5s var(--ease)}
+.btn .arr:after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.btn:hover .arr{width:34px}
+.burger{display:none;width:44px;height:44px;background:none;border:0;cursor:pointer;position:relative;z-index:60}
+.burger i{position:absolute;left:10px;right:10px;height:1px;background:var(--gold2);transition:transform .5s var(--ease),top .5s var(--ease)}
+.burger i:nth-child(1){top:18px}.burger i:nth-child(2){top:26px}
+.burger.open i:nth-child(1){top:22px;transform:rotate(45deg)}.burger.open i:nth-child(2){top:22px;transform:rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:55;background:rgba(8,6,4,.97);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;clip-path:circle(0 at calc(100% - 40px) 40px);transition:clip-path .9s var(--ease)}
+.menu.open{clip-path:circle(150% at calc(100% - 40px) 40px)}
+.menu a{font-family:var(--serif);font-size:clamp(34px,9vw,56px);color:var(--gold2);font-weight:300}
+
+/* rail */
+.rail{position:fixed;right:clamp(14px,2vw,30px);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:16px}
+.rail a{display:flex;align-items:center;justify-content:flex-end;gap:12px;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.rail a span{opacity:0;transform:translateX(8px);transition:.4s var(--ease);pointer-events:none}
+.rail a i{width:7px;height:7px;border:1px solid var(--gold);border-radius:50%;transition:.5s var(--ease);display:block}
+.rail a:hover span,.rail a.on span{opacity:1;transform:none}
+.rail a.on i{background:var(--gold);transform:scale(1.5);box-shadow:0 0 12px var(--gold)}
+
+/* layout */
+main{position:relative;z-index:10}
+section{position:relative;padding:0 clamp(20px,6vw,110px);display:flex;align-items:center}
+.panel{max-width:560px;padding:clamp(26px,3.4vw,52px);background:linear-gradient(145deg,rgba(14,10,7,.62),rgba(14,10,7,.34));backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid var(--line);position:relative}
+.panel:before,.panel:after{content:"";position:absolute;width:18px;height:18px;border:1px solid var(--gold);opacity:.8}
+.panel:before{top:-1px;left:-1px;border-right:0;border-bottom:0}.panel:after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.right{margin-left:auto}
+.eyebrow{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.eyebrow:before{content:"";width:46px;height:1px;background:var(--gold)}
+h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,4.6vw,68px);line-height:1.04;letter-spacing:-.01em;margin-bottom:26px;color:#fbf3e1}
+h2 em{font-style:italic;color:var(--gold2)}
+p.lead{font-size:16px;color:var(--mute);margin-bottom:18px;max-width:46ch}
+.quote{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.2vw,30px);color:var(--gold2);margin:26px 0 0;line-height:1.3}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.split .w>span{display:inline-block;transform:translateY(115%);transition:transform 1.2s var(--ease)}
+.in.split .w>span,.in .split .w>span{transform:none}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* hero */
+#hero{min-height:100vh;min-height:100svh;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding-top:15vh;padding-bottom:5vh}
+#hero .eyebrow{justify-content:center}#hero .eyebrow:after{content:"";width:46px;height:1px;background:var(--gold)}
+#hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(52px,11.5vw,190px);line-height:.92;letter-spacing:.02em;text-transform:uppercase;text-shadow:0 10px 60px rgba(0,0,0,.45)}
+#hero h1 .gold .w>span{background:linear-gradient(115deg,#a98440 0%,#f3e3b5 38%,#c9a45c 62%,#f7ecc9 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .04em}
+#hero .tag{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.6vw,36px);color:#fff7e6;margin-top:20px;font-weight:400;text-shadow:0 2px 6px rgba(0,0,0,.85),0 4px 34px rgba(0,0,0,.9)}
+#hero .cta{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.hero-foot{width:100%;display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.hero-foot .scroll{display:flex;flex-direction:column;align-items:center;gap:12px}
+.hero-foot .scroll i{width:1px;height:56px;background:linear-gradient(var(--gold),transparent);transform-origin:top;animation:sc 2.2s var(--ease) infinite}
+@keyframes sc{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.hero-foot div:last-child{text-align:right}
+
+#story{min-height:125vh}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px;border-top:1px solid var(--line);padding-top:26px}
+.stats b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(34px,3.6vw,52px);color:var(--gold2);line-height:1}
+.stats span{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);display:block;margin-top:8px;line-height:1.5}
+
+#events{min-height:150vh;flex-direction:column;align-items:flex-start;justify-content:center}
+#events .panel{max-width:min(1060px,100%);width:100%}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px;perspective:1100px}
+.card{position:relative;padding:28px 26px 30px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,236,190,.06),rgba(255,236,190,.01));transform-style:preserve-3d;transition:transform .5s var(--ease),border-color .5s,background .5s;overflow:hidden;min-height:clamp(120px,19vh,190px)}
+.card:hover{border-color:var(--gold);background:linear-gradient(160deg,rgba(255,236,190,.13),rgba(255,236,190,.02))}
+.card .n{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:18px;display:block;margin-bottom:clamp(10px,3.4vh,34px)}
+.card h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;margin-bottom:10px;color:#fbf3e1;transform:translateZ(30px)}
+.card p{font-size:13.5px;color:var(--mute);line-height:1.6;transform:translateZ(14px)}
+.card:after{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(236,216,164,.22),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover:after{opacity:1}
+
+#seasons{min-height:125vh}
+.toggle{display:inline-flex;border:1px solid var(--line);margin:4px 0 24px;position:relative}
+.toggle button{background:none;border:0;padding:12px 28px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;position:relative;z-index:1;color:var(--mute);transition:color .4s}
+.toggle button.on{color:#120c06}
+.toggle .pill{position:absolute;top:0;bottom:0;left:0;width:50%;background:linear-gradient(110deg,#c9a45c,#ecd8a4);transition:transform .7s var(--ease)}
+.toggle.summer .pill{transform:translateX(0)}.toggle.winter .pill{transform:translateX(100%)}
+.sw{min-height:152px}
+.sw p{display:none}.sw p.show{display:block;animation:fadeUp 1s var(--ease)}
+.badge{display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);border:1px solid var(--line);padding:12px 18px;margin-top:6px}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(201,164,92,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(201,164,92,0)}100%{box-shadow:0 0 0 0 rgba(201,164,92,0)}}
+
+#night{min-height:115vh;justify-content:center;text-align:center}
+#night .panel{max-width:820px;background:radial-gradient(ellipse at center,rgba(10,7,5,.55),rgba(10,7,5,.15));border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+#night .panel:before,#night .panel:after{display:none}
+#night .eyebrow{justify-content:center}
+#night h2{font-size:clamp(40px,6.4vw,100px)}
+#night p.lead{margin-left:auto;margin-right:auto;max-width:54ch}
+.nm{display:inline-flex;align-items:center;gap:12px;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold2);margin-top:16px}
+.nm i{width:9px;height:9px;border-radius:50%;background:#ffd88a;box-shadow:0 0 14px 3px rgba(255,200,110,.8);animation:tw 2.6s infinite}
+@keyframes tw{50%{opacity:.35;box-shadow:0 0 6px 1px rgba(255,200,110,.5)}}
+
+#world{min-height:135vh;flex-direction:column;align-items:flex-start;justify-content:center}
+#world .panel{max-width:min(1180px,100%);width:100%;background:linear-gradient(145deg,rgba(14,10,7,.7),rgba(14,10,7,.4))}
+.chap{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:14px}
+.chap a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:22px 10px 20px;border:1px solid var(--line);transition:.6s var(--ease);position:relative;overflow:hidden}
+.chap a:hover{border-color:var(--gold);transform:translateY(-8px);background:rgba(201,164,92,.08)}
+.ring{width:74px;height:74px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;position:relative;transition:.8s var(--ease)}
+.ring:before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid rgba(201,164,92,.35)}
+.chap a:hover .ring{transform:rotate(180deg);box-shadow:0 0 30px rgba(201,164,92,.35)}
+.ring svg{width:30px;height:30px;stroke:var(--gold2);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.chap b{font-family:var(--serif);font-weight:400;font-size:22px;color:#fbf3e1;line-height:1}
+.chap small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);line-height:1.5}
+.ig{margin-top:30px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+.ig span{font-size:13px;color:var(--mute);letter-spacing:.06em}
+
+.gal{columns:3;column-gap:14px;margin-top:20px}
+.gal figure{break-inside:avoid;margin:0 0 14px;overflow:hidden;border:1px solid var(--line);position:relative;cursor:zoom-in;background:#110d08}
+.gal img{display:block;width:100%;height:auto;transition:transform 1.4s var(--ease),filter .6s;filter:saturate(.92) brightness(.92)}
+.gal figure:hover img{transform:scale(1.06);filter:none}
+.lb{position:fixed;inset:0;z-index:150;background:rgba(6,4,3,.94);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .5s}
+.lb.open{opacity:1;pointer-events:auto}
+.lb img{max-width:92vw;max-height:88vh;object-fit:contain;border:1px solid var(--line);box-shadow:0 30px 120px rgba(0,0,0,.8)}
+.lb button{position:absolute;top:22px;right:26px;background:none;border:1px solid var(--gold);color:var(--gold2);width:46px;height:46px;cursor:pointer;font-size:16px}
+@media (max-width:1000px){.gal{columns:2}}
+.marq{position:relative;z-index:10;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;background:rgba(8,6,4,.78);backdrop-filter:blur(10px);white-space:nowrap}
+.marq div{display:inline-flex;animation:mq 38s linear infinite}
+.marq span{font-family:var(--serif);font-style:italic;font-size:clamp(24px,3vw,40px);color:var(--gold2);font-weight:300;padding:0 34px;display:inline-flex;align-items:center;gap:68px}
+.marq span:after{content:"✦";font-size:14px;font-style:normal;color:var(--gold)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+#reserve{min-height:100vh;padding-top:14vh;padding-bottom:0;flex-direction:column;align-items:stretch;justify-content:space-between}
+.res{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,70px);align-items:start}
+.res .panel{max-width:none}
+form{display:grid;grid-template-columns:1fr 1fr;gap:22px 20px;margin-top:8px}
+.f{position:relative}.f.full{grid-column:1/-1}
+.f label{display:block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(243,234,216,.25);padding:10px 0;font-size:16px;outline:none;transition:border-color .4s;border-radius:0;color-scheme:dark}
+.f textarea{resize:none;height:64px}
+.f select option{background:#14100b}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--gold)}
+.info{display:grid;gap:26px;padding-top:4px}
+.info .it{border-top:1px solid var(--line);padding-top:18px}
+.info small{display:block;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.info .v{font-family:var(--serif);font-size:clamp(24px,2.5vw,34px);color:#fbf3e1;line-height:1.2;font-weight:300}
+.info a.v:hover{color:var(--gold2)}
+.mapbtn{margin-top:4px}
+footer{margin-top:90px;border-top:1px solid var(--line);padding:34px 0 30px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);background:linear-gradient(180deg,transparent,rgba(5,4,3,.7))}
+footer .big{font-family:var(--serif);font-style:italic;letter-spacing:.02em;text-transform:none;font-size:20px;color:var(--gold2)}
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,40px);opacity:0;z-index:90;background:rgba(14,10,7,.95);border:1px solid var(--gold);padding:16px 26px;font-size:13px;letter-spacing:.06em;transition:.7s var(--ease);max-width:92vw;text-align:center;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* cursor */
+.cur,.cur2{position:fixed;left:0;top:0;z-index:200;pointer-events:none;border-radius:50%;mix-blend-mode:difference;display:none}
+.cur{width:6px;height:6px;background:#fff;margin:-3px 0 0 -3px}
+.cur2{width:38px;height:38px;border:1px solid #fff;margin:-19px 0 0 -19px;transition:width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease)}
+.cur2.big{width:70px;height:70px;margin:-35px 0 0 -35px}
+@media (hover:hover) and (pointer:fine){.cur,.cur2{display:block}body.hascur,body.hascur a,body.hascur button{cursor:none}}
+
+@media (max-width:1000px){
+  .links a:not(.btn){display:none}.links .btn{display:none}.burger{display:block}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .chap{grid-template-columns:repeat(4,1fr)}
+  .res{grid-template-columns:1fr}
+  .rail{display:none}
+}
+@media (max-width:640px){
+  .panel{padding:26px 22px}.right{margin-left:0}
+  .cards{grid-template-columns:1fr}.card{min-height:0}.card .n{margin-bottom:16px}
+  .chap{grid-template-columns:repeat(2,1fr)}
+  form{grid-template-columns:1fr}
+  .hero-foot{font-size:9px;letter-spacing:.2em}
+  .hero-foot div:last-child{display:none}
+  .stats{grid-template-columns:1fr 1fr 1fr;gap:10px}
+  #hero .cta .btn{padding:14px 22px}
+  footer{justify-content:center;text-align:center}
+  .logo small{display:none}.logo{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div id="pre">
+  <div class="in">
+    <svg viewBox="0 0 64 64"><path d="M32 58V30"/><path d="M32 30c-6-10-15-10-22-4"/><path d="M32 30c6-10 15-10 22-4"/><path d="M32 30c-3-12-10-15-17-14"/><path d="M32 30c3-12 10-15 17-14"/><path d="M32 30V10"/></svg>
+    <div class="brand">MADERA HOUSE</div>
+    <div class="sub">Private Resort</div>
+    <div class="bar"><i id="preBar"></i></div>
+  </div>
+</div>
+
+<canvas id="gl"></canvas>
+<div class="vignette"></div>
+<div class="grain"></div>
+<div class="cur"></div><div class="cur2"></div>
+
+<nav class="top" id="nav">
+  <a href="#hero" class="logo" aria-label="Madera House">
+    <svg viewBox="0 0 64 64"><path d="M32 58V30M32 30c-6-10-15-10-22-4M32 30c6-10 15-10 22-4M32 30c-3-12-10-15-17-14M32 30c3-12 10-15 17-14M32 30V10"/></svg>
+    <div>MADERA HOUSE<small>PRIVATE RESORT</small></div>
+  </a>
+  <div class="links">
+    <a href="#story">Priča</a>
+    <a href="#events">Povodi</a>
+    <a href="#seasons">Cele godine</a>
+    <a href="#world">Svet Madere</a>
+    <a href="#reserve" class="btn"><span>Rezervacije</span></a>
+  </div>
+  <button class="burger" id="burger" aria-label="Meni"><i></i><i></i></button>
+</nav>
+<div class="menu" id="menu">
+  <a href="#story">Priča</a><a href="#events">Povodi</a><a href="#seasons">Cele godine</a><a href="#night">Noć</a><a href="#world">Svet Madere</a><a href="#reserve">Rezervacije</a>
+</div>
+
+<div class="rail" id="rail">
+  <a href="#hero"><span>Uvod</span><i></i></a>
+  <a href="#story"><span>Priča</span><i></i></a>
+  <a href="#events"><span>Povodi</span><i></i></a>
+  <a href="#seasons"><span>Cele godine</span><i></i></a>
+  <a href="#night"><span>Noć</span><i></i></a>
+  <a href="#world"><span>Svet Madere</span><i></i></a>
+  <a href="#reserve"><span>Rezervacije</span><i></i></a>
+</div>
+
+<main>
+  <!-- HERO -->
+  <section id="hero" data-wp>
+    <div>
+      <div class="eyebrow rv">Private Resort · Kragujevac</div>
+      <h1 class="split gold" data-split>Madera <em style="font-style:normal">House</em></h1>
+      <div class="tag rv" style="--d:.5s">An exclusive setting for remarkable moments.</div>
+      <div class="cta rv" style="--d:.7s">
+        <a href="#reserve" class="btn solid"><span>Rezerviši datum</span><i class="arr"></i></a>
+        <a href="#story" class="btn"><span>Otkrij Maderu</span></a>
+      </div>
+    </div>
+    <div class="hero-foot rv" style="--d:1s">
+      <div>Luksuzni događaji<br>&amp; privatne proslave</div>
+      <div class="scroll"><span>Skroluj</span><i></i></div>
+      <div>4 km od<br>centra grada</div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" data-wp>
+    <div class="panel rv">
+      <div class="eyebrow">01 — Naša priča</div>
+      <h2 class="split" data-split>Mesto koje se mesecima <em>zamišljalo.</em></h2>
+      <p class="lead">Postoje mesta koja se mesecima zamišljaju, planiraju i grade sa željom da jednog dana postanu nečiji omiljeni kutak.</p>
+      <p class="lead">Madera House je upravo takvo mesto — za mirna jutra, duge razgovore, letnje večeri i uspomene koje ostaju mnogo duže od jednog vikenda.</p>
+      <div class="quote">„Ovo je naš početak.“</div>
+      <div class="stats">
+        <div><b data-count="4">4</b><span>km od centra<br>grada</span></div>
+        <div><b data-count="12">12</b><span>meseci<br>otvoreni</span></div>
+        <div><b data-count="1">1</b><span>adresa za posebne trenutke</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="events" data-wp>
+    <div class="panel rv">
+      <div class="eyebrow">02 — Povodi</div>
+      <h2 class="split" data-split>Vaš povod. <em>Naš ambijent.</em></h2>
+      <p class="lead" style="max-width:62ch">Svaki događaj u Maderi dobija svoj ambijent, pažnju i posebnu atmosferu — u svako doba godine.</p>
+      <div class="cards" id="cards">
+        <div class="card"><span class="n">I</span><h3>Venčanja</h3><p>Dan o kome se priča — pod toplim svetlom, u potpunoj privatnosti.</p></div>
+        <div class="card"><span class="n">II</span><h3>Rođendani</h3><p>Od prvih svećica do velikih jubileja, u ambijentu koji svemu daje novu dimenziju.</p></div>
+        <div class="card"><span class="n">III</span><h3>Godišnjice &amp; intimne proslave</h3><p>Malo društvo, veliki trenutak. Elegancija bez žurbe.</p></div>
+        <div class="card"><span class="n">IV</span><h3>Porodična okupljanja</h3><p>Dugi stolovi, bliski ljudi i uspomene koje traju duže od jednog vikenda.</p></div>
+        <div class="card"><span class="n">V</span><h3>Poslovni događaji</h3><p>Elegantan i prijatan prostor za susrete koji ostavljaju utisak.</p></div>
+        <div class="card"><span class="n">VI</span><h3>Team building</h3><p>Opušteno okruženje, privatnost i prostor da se tim zaista upozna.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEASONS -->
+  <section id="seasons" data-wp>
+    <div class="panel right rv">
+      <div class="eyebrow">03 — Cele godine</div>
+      <h2 class="split" data-split>Kad leto prođe, Madera <em>ne prestaje da živi.</em></h2>
+      <div class="toggle winter" id="tg">
+        <i class="pill"></i>
+        <button data-s="summer">Leto</button><button data-s="winter" class="on">Zima</button>
+      </div>
+      <div class="sw">
+        <p data-p="summer" class="lead">Ne žurimo nigde — wine o'clock je. Dugi letnji sumrak, bazen u odsjaju svetla i večeri koje se ne završavaju prerano.</p>
+        <p data-p="winter" class="lead show">Tokom cele zime otvoreni smo za elegantne proslave, porodična okupljanja, poslovne događaje i sve one posebne trenutke koje želite da obeležite na drugačiji način.</p>
+      </div>
+      <div class="badge"><i></i>Rezervacije za zimsku sezonu su otvorene</div>
+    </div>
+  </section>
+
+  <!-- NIGHT -->
+  <section id="night" data-wp>
+    <div class="panel rv">
+      <div class="eyebrow">04 — Noć</div>
+      <h2 class="split" data-split>Kad dan utihne, <em>luksuz tek počinje.</em></h2>
+      <p class="lead">Toplina svetlosti, besprekoran ambijent i privatnost koja svaki trenutak čini posebnim. Mesto za večeri koje se ne zaboravljaju.</p>
+      <div class="nm"><i></i>Night mode: ON.</div>
+    </div>
+  </section>
+
+  <!-- WORLD -->
+  <section id="world" data-wp>
+    <div class="panel rv">
+      <div class="eyebrow">05 — Svet Madere</div>
+      <h2 class="split" data-split>Sedam poglavlja <em>jednog mesta.</em></h2>
+      <div class="chap">
+        <a href="https://www.instagram.com/maderahouse.kragujevac/" target="_blank" rel="noopener"><div class="ring"><svg viewBox="0 0 32 32"><path d="M10 6h5l-1 9a2 2 0 0 1-3 0zM20 6h5l-1 9a2 2 0 0 1-3 0zM13 22h8M17 17v10"/></svg></div><b>Guest</b><small>Gosti</small></a>
+        <a href="https://www.instagram.com/maderahouse.kragujevac/" target="_blank" rel="noopener"><div class="ring"><svg viewBox="0 0 32 32"><path d="M4 24h24M7 24V13h18v11M10 13V8h12v5M16 8V5"/></svg></div><b>Setups</b><small>Postavke<br>&amp; dekor</small></a>
+        <a href="https://www.instagram.com/maderahouse.kragujevac/" target="_blank" rel="noopener"><div class="ring"><svg viewBox="0 0 32 32"><path d="M16 4v24M6 10l20 12M26 10L6 22M12 6l4 3 4-3M12 26l4-3 4 3"/></svg></div><b>Winter</b><small>Zimski<br>trenuci</small></a>
+        <a href="https://www.instagram.com/maderahouse.kragujevac/" target="_blank" rel="noopener"><div class="ring"><svg viewBox="0 0 32 32"><path d="M16 28V15M16 15c-3-5-8-5-12-2M16 15c3-5 8-5 12-2M16 15c-2-6-5-8-9-8M16 15c2-6 5-8 9-8"/></svg></div><b>Resort</b><small>Resort</small></a>
+        <a href="https://www.instagram.com/maderahouse.kragujevac/" target="_blank" rel="noopener"><div class="ring"><svg viewBox="0 0 32 32"><path d="M22 20A10 10 0 0 1 12 6a10 10 0 1 0 10 14z"/></svg></div><b>Night</b><small>Noć</small></a>
+        <a href="https://www.instagram.com/maderahouse.kragujevac/" target="_blank" rel="noopener"><div class="ring"><svg viewBox="0 0 32 32"><path d="M2 16s5-9 14-9 14 9 14 9-5 9-14 9S2 16 2 16z"/><circle cx="16" cy="16" r="4"/></svg></div><b>View</b><small>Pogled</small></a>
+        <a href="https://www.instagram.com/maderahouse.kragujevac/" target="_blank" rel="noopener"><div class="ring"><svg viewBox="0 0 32 32"><path d="M16 4l3 7 7 1-5 5 1 8-6-4-6 4 1-8-5-5 7-1z"/></svg></div><b>Event</b><small>Događaji</small></a>
+      </div>
+      <div class="ig"><span>Pratite nas na Instagramu — @maderahouse.kragujevac</span><a class="btn" href="https://www.instagram.com/maderahouse.kragujevac/" target="_blank" rel="noopener"><span>Instagram</span><i class="arr"></i></a></div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" style="padding-top:12vh;padding-bottom:12vh;display:block">
+    <div class="eyebrow rv">Galerija</div>
+    <h2 class="split" data-split style="max-width:14ch">Madera, <em>iz prvog lica.</em></h2>
+    <div class="gal">
+      <figure class="rv"><img loading="lazy" src="images/m02.jpg" alt="Madera House noću, osvetljena fasada i fontana"></figure>
+      <figure class="rv"><img loading="lazy" src="images/m07.jpg" alt="Postavka proslave ispred Madera House"></figure>
+      <figure class="rv"><img loading="lazy" src="images/m05.jpg" alt="Bazen u zalasku sunca"></figure>
+      <figure class="rv"><img loading="lazy" src="images/m10.jpg" alt="Madera House"></figure>
+      <figure class="rv"><img loading="lazy" src="images/m01.jpg" alt="Madera House — naš početak"></figure>
+      <figure class="rv"><img loading="lazy" src="images/m09.jpg" alt="Madera House"></figure>
+      <figure class="rv"><img loading="lazy" src="images/m03.jpg" alt="Zimski trenuci u Maderi"></figure>
+      <figure class="rv"><img loading="lazy" src="images/m04.jpg" alt="Hello, October"></figure>
+      <figure class="rv"><img loading="lazy" src="images/m06.jpg" alt="Madera House"></figure>
+      <figure class="rv"><img loading="lazy" src="images/m08.jpg" alt="Night mode: ON"></figure>
+      <figure class="rv"><img loading="lazy" src="images/m11.jpg" alt="Madera House"></figure>
+    </div>
+  </section>
+  <div class="lb" id="lb"><img alt=""><button aria-label="Zatvori">✕</button></div>
+
+  <div class="marq" aria-hidden="true"><div>
+    <span>Venčanja</span><span>Rođendani</span><span>Godišnjice</span><span>Porodična okupljanja</span><span>Poslovni događaji</span><span>Team building</span><span>Some moments deserve more</span>
+    <span>Venčanja</span><span>Rođendani</span><span>Godišnjice</span><span>Porodična okupljanja</span><span>Poslovni događaji</span><span>Team building</span><span>Some moments deserve more</span>
+  </div></div>
+
+  <!-- RESERVE -->
+  <section id="reserve" data-wp>
+    <div class="res">
+      <div class="panel rv">
+        <div class="eyebrow">06 — Rezervacije</div>
+        <h2 class="split" data-split>Rezervišite <em>svoj datum.</em></h2>
+        <p class="lead">Za informacije i rezervacije pišite nam putem Instagram poruke. Popunite upit — pripremićemo poruku spremnu za slanje.</p>
+        <form id="form" novalidate>
+          <div class="f"><label for="fn">Ime i prezime</label><input id="fn" required autocomplete="name"></div>
+          <div class="f"><label for="fd">Željeni datum</label><input id="fd" type="date"></div>
+          <div class="f"><label for="fo">Povod</label>
+            <select id="fo"><option>Venčanje</option><option>Rođendan</option><option>Godišnjica / intimna proslava</option><option>Porodično okupljanje</option><option>Poslovni događaj</option><option>Team building</option><option>Nešto drugo</option></select></div>
+          <div class="f"><label for="fg">Broj gostiju</label><input id="fg" type="number" min="1" inputmode="numeric"></div>
+          <div class="f full"><label for="fm">Poruka</label><textarea id="fm"></textarea></div>
+          <div class="f full"><button class="btn solid" type="submit"><span>Pripremi upit</span><i class="arr"></i></button>
+            <a id="igOpen" class="btn" hidden style="display:none;margin-left:12px" href="https://ig.me/m/maderahouse.kragujevac" target="_blank" rel="noopener"><span>Otvori Instagram</span><i class="arr"></i></a></div>
+        </form>
+      </div>
+      <div class="info rv" style="--d:.2s">
+        <div class="it"><small>Lokacija</small><div class="v">Kragujevac, Srbija<br><span style="font-size:.62em;color:var(--mute);font-family:var(--sans);letter-spacing:.1em">4 km od centra grada</span></div></div>
+        <div class="it"><small>Instagram</small><a class="v" href="https://www.instagram.com/maderahouse.kragujevac/" target="_blank" rel="noopener">@maderahouse.kragujevac</a></div>
+        <div class="it"><small>Kako do nas</small><a class="btn mapbtn" href="https://maps.app.goo.gl/L4sQo7ZkrhjZd9mW8" target="_blank" rel="noopener"><span>Otvori mapu</span><i class="arr"></i></a></div>
+      </div>
+    </div>
+    <footer>
+      <div>© 2026 Madera House · Private Resort</div>
+      <div class="big">Some moments deserve more.</div>
+      <div>Kragujevac · Srbija</div>
+    </footer>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+/* safety: never leave the preloader stuck if the 3D module fails */
+setTimeout(function(){var p=document.getElementById('pre');if(p&&!p.classList.contains('done')&&!window.__glReady){p.classList.add('done');document.documentElement.classList.add('nogl');}},9000);
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
+const lerp = (a,b,t)=>a+(b-a)*t;
+const smoother = t => t*t*t*(t*(t*6-15)+10);
+const isTouch = matchMedia('(pointer:coarse)').matches;
+const small = innerWidth < 760;
+const lowPower = isTouch || small;
+
+/* ------------------------------------------------------------------ DOM helpers */
+function splitWords(el){
+  const walk = n => [...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){
+      const f=document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(tok=>{
+        if(!tok.trim()){f.append(tok);return;}
+        const w=document.createElement('span');w.className='w';
+        const i=document.createElement('span');i.textContent=tok;w.append(i);f.append(w);
+      });
+      c.replaceWith(f);
+    } else if(c.nodeType===1 && c.tagName!=='BR') walk(c);
+  });
+  walk(el);
+  $$('.w>span',el).forEach((s,i)=>s.style.transitionDelay=(i*70)+'ms');
+}
+$$('[data-split]').forEach(el=>{splitWords(el);el.classList.add('split','rv-split');});
+
+const io = new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');}
+}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+$$('.rv,.rv-split').forEach(el=>io.observe(el));
+
+/* section tracking for rail + nav */
+const secs = $$('[data-wp]');
+const railLinks = $$('#rail a');
+const nav = $('#nav');
+
+/* mobile menu */
+const burger=$('#burger'), menu=$('#menu');
+burger.onclick=()=>{burger.classList.toggle('open');menu.classList.toggle('open')};
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('open');menu.classList.remove('open')}));
+
+/* smooth anchor scroll */
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const id=a.getAttribute('href'); if(id.length<2) return;
+  const t=$(id); if(!t) return; e.preventDefault();
+  const y = t.getBoundingClientRect().top + scrollY - (id==='#reserve'||id==='#hero'?0:0);
+  window.scrollTo({top:y,behavior:'smooth'});
+}));
+
+/* counters */
+const cio = new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return; cio.unobserve(e.target);
+  const to=+e.target.dataset.count; const t0=performance.now();
+  (function tick(n){const k=clamp((n-t0)/1600,0,1);e.target.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)})(t0);
+}),{threshold:.6});
+$$('[data-count]').forEach(el=>{el.textContent='0';cio.observe(el)});
+
+/* card tilt */
+$$('.card').forEach(c=>{
+  c.addEventListener('pointermove',e=>{
+    const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');
+    c.style.transform=`rotateX(${(.5-y)*10}deg) rotateY(${(x-.5)*12}deg) translateZ(0)`;
+  });
+  c.addEventListener('pointerleave',()=>{c.style.transform=''});
+});
+
+/* magnetic buttons */
+if(!isTouch) $$('.btn').forEach(b=>{
+  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.15}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
+  b.addEventListener('pointerleave',()=>b.style.transform='');
+});
+
+/* cursor */
+const cur=$('.cur'),cur2=$('.cur2');let cx=0,cy=0,tx=0,ty=0;
+if(!isTouch){
+  document.body.classList.add('hascur');
+  addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.style.transform=`translate(${tx}px,${ty}px)`});
+  $$('a,button,.card,input,select,textarea').forEach(el=>{el.addEventListener('pointerenter',()=>cur2.classList.add('big'));el.addEventListener('pointerleave',()=>cur2.classList.remove('big'))});
+}
+
+/* lightbox */
+{const lb=$('#lb'),li=$('img',lb),close=()=>lb.classList.remove('open');
+ $$('.gal img').forEach(im=>im.addEventListener('click',()=>{li.src=im.src;li.alt=im.alt;lb.classList.add('open')}));
+ lb.addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close()});}
+
+/* toast */
+const toast=$('#toast');let toastT;
+function say(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toast.classList.remove('show'),5200)}
+
+/* reservation form -> Instagram DM */
+$('#form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const n=$('#fn').value.trim(); if(!n){$('#fn').focus();say('Unesite ime i prezime.');return}
+  const d=$('#fd').value?new Date($('#fd').value).toLocaleDateString('sr-RS'):'nije određen';
+  const msg=`Pozdrav, zanima me rezervacija u Madera House.\nIme: ${n}\nPovod: ${$('#fo').value}\nDatum: ${d}\nBroj gostiju: ${$('#fg').value||'nije određen'}${$('#fm').value.trim()?'\nPoruka: '+$('#fm').value.trim():''}`;
+  let ok=false;try{await navigator.clipboard.writeText(msg);ok=true}catch(_){}
+  say(ok?'Upit je kopiran. Kliknite „Otvori Instagram“ i nalepite ga u poruku.':'Kliknite „Otvori Instagram“ i prepišite upit u poruku.');
+  const l=$('#igOpen');l.hidden=false;l.style.display='inline-flex';
+  if(!ok){let b=$('#igTxt');if(!b){b=document.createElement('textarea');b.id='igTxt';b.readOnly=true;b.style.cssText='grid-column:1/-1;height:110px;background:rgba(0,0,0,.4);border:1px solid var(--line);padding:10px';$('#form').append(b)}b.value=msg}
+});
+
+/* season toggle */
+let winterTarget=1, winterMix=1;
+$$('#tg button').forEach(b=>b.addEventListener('click',()=>{
+  const s=b.dataset.s; $('#tg').className='toggle '+s;
+  $$('#tg button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('.sw p').forEach(p=>p.classList.toggle('show',p.dataset.p===s));
+  winterTarget = s==='winter'?1:0;
+}));
+
+/* ------------------------------------------------------------------ THREE */
+const canvas=$('#gl');
+let renderer;
+try{
+  renderer=new THREE.WebGLRenderer({canvas,antialias:!lowPower,powerPreference:'high-performance'});
+}catch(err){ console.warn('WebGL unavailable',err); document.getElementById('pre').classList.add('done'); throw err; }
+const PR=Math.min(devicePixelRatio,lowPower?1.5:2);
+renderer.setPixelRatio(PR);
+renderer.setSize(innerWidth,innerHeight,false);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.05;
+
+const scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(0x2a1c20,0.014);
+const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,600);
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+scene.environmentIntensity=.16;
+
+/* textures */
+function woodTex(base,rx,ry){
+  const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');
+  g.fillStyle=base;g.fillRect(0,0,512,512);
+  for(let i=0;i<300;i++){
+    const y=Math.random()*512;
+    g.strokeStyle=`rgba(${Math.random()<.55?'0,0,0':'255,205,150'},${Math.random()*.13})`;
+    g.lineWidth=Math.random()*3+.4;g.beginPath();g.moveTo(0,y);
+    for(let x=0;x<=512;x+=64)g.lineTo(x,y+Math.sin(x*.02+i)*3+(Math.random()-.5)*2);
+    g.stroke();
+  }
+  for(let i=0;i<6;i++){g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,i*86,512,2);}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;
+}
+function glowTex(){
+  const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
+  const gr=g.createRadialGradient(64,64,0,64,64,64);
+  gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.22,'rgba(255,255,255,.38)');gr.addColorStop(.6,'rgba(255,255,255,.06)');gr.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=gr;g.fillRect(0,0,128,128);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+const GLOW=glowTex();
+function halo(x,y,z,s,r,g,b,o=1){
+  const m=new THREE.SpriteMaterial({map:GLOW,color:new THREE.Color(r,g,b),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:o,fog:false});
+  const sp=new THREE.Sprite(m);sp.position.set(x,y,z);sp.scale.set(s,s,1);scene.add(sp);return sp;
+}
+
+/* materials */
+const woodDark=new THREE.MeshStandardMaterial({map:woodTex('#2e1b0f',4,1),roughness:.6,metalness:.04});
+const woodMid=new THREE.MeshStandardMaterial({map:woodTex('#51341c',6,3),roughness:.55,metalness:.04});
+const woodBeam=new THREE.MeshStandardMaterial({map:woodTex('#3b2412',1,6),roughness:.5,metalness:.05});
+const goldM=new THREE.MeshStandardMaterial({color:0xc9a45c,metalness:1,roughness:.3,emissive:0x4a3410,emissiveIntensity:.8});
+const stone=new THREE.MeshStandardMaterial({color:0x2a251f,roughness:.85});
+const stoneL=new THREE.MeshStandardMaterial({color:0x3a342b,roughness:.8});
+const cream=new THREE.MeshStandardMaterial({color:0xd9cdb6,roughness:.9});
+const groundMat=new THREE.MeshStandardMaterial({color:0x0e0c09,roughness:1});
+const HOT=(r,g,b)=>new THREE.MeshBasicMaterial({color:new THREE.Color(r,g,b),toneMapped:false});
+const WARM=HOT(5.2,3.0,1.2);
+const box=(w,h,d,m,x,y,z,p=scene)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);p.add(o);return o};
+
+/* sky dome */
+const skyU={uTop:{value:new THREE.Color()},uMid:{value:new THREE.Color()},uBot:{value:new THREE.Color()}};
+const sky=new THREE.Mesh(new THREE.SphereGeometry(300,32,24),new THREE.ShaderMaterial({
+  side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyU,
+  vertexShader:`varying vec3 vP;void main(){vP=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform vec3 uTop,uMid,uBot;varying vec3 vP;
+  void main(){float y=vP.y;
+    vec3 c=mix(uBot,uMid,smoothstep(-.02,.22,y));c=mix(c,uTop,smoothstep(.18,.85,y));
+    float g=pow(max(0.,dot(normalize(vec3(vP.x,0.,vP.z)),vec3(0.,0.,-1.))),3.)*smoothstep(.35,0.,y);
+    c+=uBot*g*.6;
+    gl_FragColor=vec4(c,1.);}`
+}));
+sky.renderOrder=-10;scene.add(sky);
+
+/* stars */
+const starN=lowPower?900:1800,sp=new Float32Array(starN*3),ss=new Float32Array(starN);
+for(let i=0;i<starN;i++){
+  const u=Math.random(),v=Math.random()*.92+.08,th=u*Math.PI*2,ph=Math.acos(v);
+  sp.set([Math.sin(ph)*Math.cos(th)*280,Math.cos(ph)*280,Math.sin(ph)*Math.sin(th)*280],i*3);ss[i]=Math.random();
+}
+const starG=new THREE.BufferGeometry();starG.setAttribute('position',new THREE.BufferAttribute(sp,3));starG.setAttribute('aSeed',new THREE.BufferAttribute(ss,1));
+const starU={uTime:{value:0},uVis:{value:.5},uPR:{value:PR}};
+const stars=new THREE.Points(starG,new THREE.ShaderMaterial({
+  uniforms:starU,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,
+  vertexShader:`attribute float aSeed;uniform float uTime,uPR;varying float vA;
+  void main(){vA=.45+.55*sin(uTime*(.8+aSeed*2.)+aSeed*60.);gl_PointSize=(1.1+aSeed*2.2)*uPR;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform float uVis;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);gl_FragColor=vec4(vec3(.85,.9,1.)*a*vA*uVis,a*vA*uVis);}`
+}));
+scene.add(stars);
+
+/* moon */
+const moon=new THREE.Mesh(new THREE.SphereGeometry(5,32,32),HOT(2.6,2.6,2.9));moon.material.fog=false;moon.position.set(-62,70,-170);scene.add(moon);
+const moonHalo=halo(-62,70,-170,70,.55,.65,1.0,.55);
+
+/* lights */
+const hemi=new THREE.HemisphereLight(0x7482b0,0x2a1c10,.6);scene.add(hemi);
+const moonL=new THREE.DirectionalLight(0x9db2e8,.55);moonL.position.set(-30,50,-30);scene.add(moonL);
+
+/* ground */
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(600,600),groundMat);ground.rotation.x=-Math.PI/2;scene.add(ground);
+
+/* forest ring */
+{
+  const n=lowPower?140:300,g=new THREE.ConeGeometry(1,1,7);
+  const mat=new THREE.MeshStandardMaterial({color:0x0b140d,roughness:1});
+  const im=new THREE.InstancedMesh(g,mat,n);const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),pos=new THREE.Vector3(),sc=new THREE.Vector3();
+  let i=0;
+  while(i<n){
+    const a=Math.random()*Math.PI*2,r=44+Math.random()*80,x=Math.cos(a)*r,z=Math.sin(a)*r-10;
+    if(Math.abs(x)<34&&z>-12)continue;
+    const h=9+Math.random()*16,w=2.4+Math.random()*2.6;
+    pos.set(x,h/2,z);sc.set(w,h,w);m4.compose(pos,q,sc);im.setMatrixAt(i++,m4);
+  }
+  scene.add(im);window.__forest=mat;
+}
+
+/* ---------------------------------------------------- Pavilion */
+const pav=new THREE.Group();scene.add(pav);
+box(18,.3,10,woodMid,0,.15,0,pav);                       // deck
+for(const x of [-8.4,-2.8,2.8,8.4])for(const z of [-4.6,4.6])box(.38,4.7,.38,woodDark,x,2.65,z,pav); // posts
+box(20.4,.36,12.4,woodDark,0,5.18,0,pav);                // roof slab
+box(20.9,.07,12.9,goldM,0,5.42,0,pav);                   // gold trim
+const roofSnow=box(20.6,.5,12.6,new THREE.MeshStandardMaterial({color:0xeef3fa,roughness:1}),0,5.6,0,pav);roofSnow.scale.y=.001;
+for(let x=-9.5;x<=9.6;x+=1.5)box(.18,.3,11.6,woodBeam,x,4.86,0,pav);    // coffer beams
+for(let z=-5.4;z<=5.5;z+=1.35)box(19.6,.14,.14,woodBeam,0,4.68,z,pav);
+// backlit slat wall
+const glowWall=new THREE.Mesh(new THREE.PlaneGeometry(17.6,4.7),HOT(2.2,1.15,.5));glowWall.position.set(0,2.65,-4.9);pav.add(glowWall);
+{const n=38,im=new THREE.InstancedMesh(new THREE.BoxGeometry(.24,4.7,.2),woodDark,n),m=new THREE.Matrix4();
+ for(let i=0;i<n;i++){m.makeTranslation(-8.5+i*(17/(n-1)),2.65,-4.6);im.setMatrixAt(i,m)}pav.add(im);}
+// ceiling bulbs
+{const rows=[-3.6,-1.2,1.2,3.6],per=13,im=new THREE.InstancedMesh(new THREE.SphereGeometry(.07,10,8),WARM,rows.length*per),m=new THREE.Matrix4();let k=0;
+ rows.forEach(z=>{for(let i=0;i<per;i++){m.makeTranslation(-9+i*1.5,4.6,z);im.setMatrixAt(k++,m)}});pav.add(im);}
+// moon-gate ring + garland
+const ring=new THREE.Mesh(new THREE.TorusGeometry(2.15,.07,16,120),goldM);ring.position.set(0,2.75,-4.3);pav.add(ring);
+{const n=90,im=new THREE.InstancedMesh(new THREE.SphereGeometry(.11,8,6),new THREE.MeshStandardMaterial({roughness:.9,color:0xffffff}),n),m=new THREE.Matrix4(),c=new THREE.Color();
+ for(let i=0;i<n;i++){const a=Math.random()*Math.PI*1.25-.1+Math.PI*.375*0;const th=-Math.PI*.1+Math.random()*Math.PI*1.2;const r=2.15+(Math.random()-.5)*.28;
+  m.makeTranslation(Math.cos(th)*r,2.75+Math.sin(th)*r,-4.3+(Math.random()-.5)*.18);im.setMatrixAt(i,m);
+  c.setHSL(.04+Math.random()*.05,.35,.72+Math.random()*.2);im.setColorAt(i,c)}pav.add(im);}
+// table
+box(8.6,.09,1.35,new THREE.MeshStandardMaterial({color:0xe9dfca,roughness:.95}),0,1.08,-.2,pav);
+box(8.6,.74,1.25,new THREE.MeshStandardMaterial({color:0xe9dfca,roughness:1}),0,.72,-.2,pav);
+box(8.7,.012,.34,new THREE.MeshStandardMaterial({color:0x6b4a2a,roughness:.8}),0,1.13,-.2,pav);
+// chairs
+{const n=16,seat=new THREE.InstancedMesh(new THREE.BoxGeometry(.5,.07,.5),goldM,n),back=new THREE.InstancedMesh(new THREE.BoxGeometry(.5,.62,.05),goldM,n),leg=new THREE.InstancedMesh(new THREE.BoxGeometry(.42,.5,.42),woodDark,n),m=new THREE.Matrix4();
+ for(let i=0;i<n;i++){const side=i<8?1:-1,j=i%8,x=-3.7+j*1.06,z=-.2+side*1.1;
+  m.makeTranslation(x,.56,z);seat.setMatrixAt(i,m);m.makeTranslation(x,.28,z);leg.setMatrixAt(i,m);m.makeTranslation(x,.92,z+side*.24);back.setMatrixAt(i,m);}
+ pav.add(seat,back,leg);}
+// candles
+{const n=18,c=new THREE.InstancedMesh(new THREE.CylinderGeometry(.04,.04,.28,8),cream,n),f=new THREE.InstancedMesh(new THREE.SphereGeometry(.035,8,6),HOT(6,3.4,1.1),n),m=new THREE.Matrix4();
+ for(let i=0;i<n;i++){const x=-3.9+i*(7.8/(n-1)),z=-.2+(i%2?.12:-.12);m.makeTranslation(x,1.32,z);c.setInstanceMatrix?0:0;c.setMatrixAt(i,m);m.makeTranslation(x,1.5,z);f.setMatrixAt(i,m)}pav.add(c,f);}
+// chandeliers
+const chandL=[];
+for(const x of [-4,0,4]){
+  const g=new THREE.Group();g.position.set(x,3.6,-.2);
+  const r=new THREE.Mesh(new THREE.TorusGeometry(.62,.022,8,48),goldM);r.rotation.x=Math.PI/2;g.add(r);
+  const bulbs=new THREE.InstancedMesh(new THREE.SphereGeometry(.05,8,6),WARM,14),m=new THREE.Matrix4();
+  for(let i=0;i<14;i++){const a=i/14*Math.PI*2;m.makeTranslation(Math.cos(a)*.62,.02,Math.sin(a)*.62);bulbs.setMatrixAt(i,m)}g.add(bulbs);
+  g.add(new THREE.Mesh(new THREE.CylinderGeometry(.006,.006,1.4,4),goldM)).position.y=.72;
+  pav.add(g);
+  const L=new THREE.PointLight(0xffb066,9,13,1.6);L.position.set(x,3.4,-.2);pav.add(L);chandL.push(L);
+  halo(x,3.6,-.2,2.4,1.4,.8,.35,.85);
+}
+const gateL=new THREE.PointLight(0xffc27a,6,11,1.8);gateL.position.set(0,2.6,-3.6);pav.add(gateL);
+halo(0,2.7,-4.5,9,1.5,.8,.35,.55);
+
+/* ---------------------------------------------------- Pool + deck */
+box(34,.14,20,stone,0,.07,13);                                       // paved plaza
+const rim=[[21,.5,0,-3.5,.25],[21,.5,0,3.5,.25]];
+box(21.6,.22,.6,stoneL,0,.25,7.7);box(21.6,.22,.6,stoneL,0,.25,15.3);
+box(.6,.22,7.6,stoneL,-10.5,.25,11.5);box(.6,.22,7.6,stoneL,10.5,.25,11.5);
+// pool glow strips
+const teal=HOT(.1,1.5,1.7);
+box(20,.03,.08,teal,0,.33,8.05);box(20,.03,.08,teal,0,.33,14.95);box(.08,.03,6.7,teal,-9.95,.33,11.5);box(.08,.03,6.7,teal,9.95,.33,11.5);
+const poolL=new THREE.PointLight(0x3fe0e8,7,15,1.8);poolL.position.set(0,.5,11.5);scene.add(poolL);
+const waterU={uTime:{value:0},uDeep:{value:new THREE.Color(.01,.05,.07)},uSky:{value:new THREE.Color(.1,.12,.2)},uWarm:{value:new THREE.Color(1.6,.8,.32)}};
+const waterGeo=new THREE.PlaneGeometry(20,6.8,60,24);waterGeo.rotateX(-Math.PI/2);
+const water=new THREE.Mesh(waterGeo,new THREE.ShaderMaterial({
+  uniforms:waterU,
+  vertexShader:`uniform float uTime;varying vec3 vW;void main(){vec3 p=position;p.y+=sin(p.x*1.3+uTime*1.1)*.012+cos(p.z*1.7+uTime)*.012;vec4 w=modelMatrix*vec4(p,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+  fragmentShader:`uniform float uTime;uniform vec3 uDeep,uSky,uWarm;varying vec3 vW;
+  float h(vec2 p){float t=uTime;return sin(p.x*1.7+t*.9)*.5+sin(p.y*2.3-t*.8)*.4+sin((p.x+p.y)*3.1+t*1.3)*.25+sin((p.x-p.y)*5.3-t*1.7)*.12;}
+  void main(){
+    vec2 p=vW.xz;float e=.06;float c=h(p);
+    vec3 n=normalize(vec3(-(h(p+vec2(e,0.))-c)/e*.07,1.,-(h(p+vec2(0.,e))-c)/e*.07));
+    vec3 V=normalize(cameraPosition-vW);float f=pow(1.-max(dot(n,V),0.),3.2);
+    vec3 r=reflect(-V,n);
+    // mirror image of the pavilion front (plane z=5, y 0.3..4.8)
+    float warm=0.;
+    if(r.z<-.02&&r.y>0.){float tp=(5.-vW.z)/r.z;float hy=vW.y+r.y*tp;float hx=vW.x+r.x*tp;
+      warm=smoothstep(.3,1.2,hy)*(1.-smoothstep(3.6,5.,hy))*(1.-smoothstep(8.,10.,abs(hx)));
+      warm*=.8+.2*sin(hx*3.+uTime*.6+hy*2.);}
+    vec3 col=mix(uDeep,uSky,f*.7+.03)+uWarm*warm*(.25+f*.75);
+    vec2 q=vW.xz-vec2(0.,11.5);float edge=min(10.-abs(q.x),3.4-abs(q.y));col+=vec3(.03,.36,.42)*exp(-edge*1.4)*.4;
+    // string-light streaks
+    if(r.y>.015){
+      float tt=(4.4-vW.y)/r.y;vec3 hp=vW+r*tt;
+      for(int i=0;i<3;i++){float zl=8.+float(i)*3.6;float d=abs(hp.z-zl)*(1.+tt*.02);
+        float inX=1.-smoothstep(11.,12.5,abs(hp.x));
+        float bulb=.35+.65*pow(.5+.5*cos(hp.x*2.9),10.);
+        col+=vec3(2.4,1.3,.5)*exp(-d*d*6.)*bulb*inX*.32*f;}
+    }
+    float tw=pow(max(0.,sin(vW.x*11.+uTime*2.+sin(vW.z*3.)*2.)*sin(vW.z*13.-uTime*1.7+sin(vW.x*2.)*2.)),30.)*f;col+=vec3(1.4,1.1,.8)*tw*.5;
+    gl_FragColor=vec4(col,1.);
+  }`
+}));
+water.position.set(0,.3,11.5);scene.add(water);
+
+// loungers
+{const n=10,base=new THREE.InstancedMesh(new THREE.BoxGeometry(.8,.24,2.0),cream,n),bk=new THREE.InstancedMesh(new THREE.BoxGeometry(.8,.1,.8),cream,n),m=new THREE.Matrix4(),q=new THREE.Quaternion(),p=new THREE.Vector3(),s=new THREE.Vector3(1,1,1);
+ for(let i=0;i<n;i++){const x=-8.6+ (i%5)*4.3,z=i<5?17.6:19.6; m.makeTranslation(x,.3,z);base.setMatrixAt(i,m);
+  q.setFromEuler(new THREE.Euler(-.9,0,0));p.set(x,.8,z+.9+ (i<5?0:0));m.compose(p,q,s);bk.setMatrixAt(i,m);}
+ scene.add(base,bk);}
+// string-light poles + strings
+const bulbCount=3*22;const bulbs=new THREE.InstancedMesh(new THREE.SphereGeometry(.07,8,6),new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}),bulbCount);
+{const m=new THREE.Matrix4();let k=0;const c=new THREE.Color();
+ for(let s=0;s<3;s++){const z=8+s*3.6;
+  box(.14,4.6,.14,woodDark,-11.8,2.3,z);box(.14,4.6,.14,woodDark,11.8,2.3,z);
+  const pts=[];for(let i=0;i<=60;i++){const t=i/60;pts.push(new THREE.Vector3(lerp(-11.8,11.8,t),4.5-1.0*4*t*(1-t),z))}
+  scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x1a1209})));
+  for(let i=0;i<22;i++){const t=(i+.5)/22;m.makeTranslation(lerp(-11.8,11.8,t),4.5-1.0*4*t*(1-t)-.07,z);bulbs.setMatrixAt(k,m);bulbs.setColorAt(k++,c.setRGB(5,3,1.2))}}
+ scene.add(bulbs);}
+// bulb glow sprites (a handful)
+for(let s=0;s<3;s++)for(let i=1;i<6;i++){const t=i/6;halo(lerp(-11.8,11.8,t),4.5-1.0*4*t*(1-t)-.1,8+s*3.6,1.0,1.4,.8,.3,.55)}
+
+// cabanas
+for(const sx of [-1,1]){
+  const g=new THREE.Group();g.position.set(sx*19,0,11);scene.add(g);
+  for(const x of [-2,2])for(const z of [-2,2])box(.14,3.2,.14,woodDark,x,1.6,z,g);
+  box(4.8,.14,4.8,cream,0,3.25,0,g);box(5,.05,5,goldM,0,3.36,0,g);
+  box(3.8,.45,3.8,cream,0,.35,0,g);box(3.2,.2,1,new THREE.MeshStandardMaterial({color:0x8a6a3a,roughness:.9}),0,.68,-1.2,g);
+  const dm=new THREE.MeshBasicMaterial({color:0xf6e8cf,transparent:true,opacity:.1,side:THREE.DoubleSide,depthWrite:false});
+  for(const x of [-2,2]){const d=new THREE.Mesh(new THREE.PlaneGeometry(4,3),dm);d.rotation.y=Math.PI/2;d.position.set(x,1.7,0);g.add(d)}
+  const d=new THREE.Mesh(new THREE.PlaneGeometry(4,3),dm);d.position.set(0,1.7,-2);g.add(d);
+  const l=new THREE.PointLight(0xffb36b,4,9,1.8);l.position.set(0,2.4,0);g.add(l);
+  halo(sx*19,2.6,11,3.2,1.5,.85,.35,.7);
+}
+
+/* ---------------------------------------------------- Palms */
+function ribbon(len,droop,wid,rootCol,tipCol){
+  const N=16,pos=[],col=[],idx=[],c0=new THREE.Color(rootCol),c1=new THREE.Color(tipCol);
+  for(let i=0;i<=N;i++){
+    const t=i/N,x=t*len,y=Math.sin(t*Math.PI*.55)*len*.3-droop*t*t*len;
+    const w=wid*Math.sin(Math.PI*Math.min(1,t*.96+.04))*(i%2?1:.7)*(1-t*.25);
+    pos.push(x,y,-w,x,y,w);const c=c0.clone().lerp(c1,t);col.push(c.r,c.g,c.b,c.r,c.g,c.b);
+    if(i<N){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}
+  }
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();return g;
+}
+const frondMat=new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.7,emissive:0x2b1d06,emissiveIntensity:.55});
+const palmG=[];
+function palm(x,z,h,lean,sc=1){
+  const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+  const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),new THREE.Vector3(lean*.3,h*.5,0),new THREE.Vector3(lean,h,0)]);
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(curve,14,.17*sc,8),woodBeam));
+  const top=curve.getPoint(1),fg=ribbon(3.6*sc,.75,.42*sc,0x6a5a1e,0x1b3314);
+  const n=11;
+  for(let i=0;i<n;i++){
+    const f=new THREE.Mesh(fg,frondMat);f.position.copy(top);f.rotation.y=i/n*Math.PI*2+Math.random()*.3;f.rotation.z=(Math.random()-.5)*.35;f.userData.ph=Math.random()*6;g.add(f);palmG.push(f);
+  }
+  const l=new THREE.PointLight(0xffb070,2.4,9,2);l.position.set(0,.4,1);g.add(l);
+  const up=new THREE.Mesh(new THREE.CylinderGeometry(.06,.1,.2,8),WARM);up.position.set(0,.1,1);g.add(up);
+}
+[[-15.5,3,8,1.4],[15.5,2,9,-1.2],[-12,-9,10,1],[13,-9,9,-1.3],[-24,12,8,-1],[24,14,9,1.2],[-7,22,7,.8],[8,22,7.5,-.8]].forEach(a=>palm(a[0],a[1],a[2],a[3],a[2]>8?1.15:1));
+
+/* ---------------------------------------------------- Particles */
+function points(n,box,size,color,vs,fs,uni){
+  const p=new Float32Array(n*3),s=new Float32Array(n);
+  for(let i=0;i<n;i++){p.set([box[0]+Math.random()*box[3],box[1]+Math.random()*box[4],box[2]+Math.random()*box[5]],i*3);s[i]=Math.random()}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('aSeed',new THREE.BufferAttribute(s,1));
+  const u=Object.assign({uTime:{value:0},uScale:{value:600},uSize:{value:size},uCol:{value:new THREE.Color(color)},uH:{value:box[4]},uA:{value:1}},uni||{});
+  const o=new THREE.Points(g,new THREE.ShaderMaterial({uniforms:u,vertexShader:vs,fragmentShader:fs,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+  o.frustumCulled=false;scene.add(o);return o;
+}
+const dust=points(lowPower?220:520,[-26,.3,-9,52,9,36],.1,0xffd28a,
+ `attribute float aSeed;uniform float uTime,uScale,uSize,uH;varying float vA;
+  void main(){vec3 p=position;p.y=mod(p.y-.3+uTime*(.12+aSeed*.25),uH)+.3;p.x+=sin(uTime*.4+aSeed*40.)*.7;p.z+=cos(uTime*.33+aSeed*31.)*.7;
+   vec4 mv=modelViewMatrix*vec4(p,1.);vA=.4+.6*sin(uTime*1.6+aSeed*50.);gl_PointSize=uSize*(.5+aSeed)*uScale/-mv.z;gl_Position=projectionMatrix*mv;}`,
+ `uniform vec3 uCol;uniform float uA;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);gl_FragColor=vec4(uCol*3.*a*vA*uA,a*vA*uA);}`);
+const snow=points(lowPower?1400:3200,[-36,0,-24,72,26,64],.16,0xe8f0ff,
+ `attribute float aSeed;uniform float uTime,uScale,uSize,uH;varying float vA;
+  void main(){vec3 p=position;p.y=mod(p.y-uTime*(.9+aSeed*1.1),uH);p.x+=sin(uTime*.5+aSeed*60.)*.9+uTime*.25*aSeed;p.z+=cos(uTime*.4+aSeed*35.)*.6;
+   vec4 mv=modelViewMatrix*vec4(p,1.);vA=.55+.45*aSeed;gl_PointSize=uSize*(.5+aSeed)*uScale/-mv.z;gl_Position=projectionMatrix*mv;}`,
+ `uniform vec3 uCol;uniform float uA;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.1,d);gl_FragColor=vec4(uCol*1.1*a*vA*uA,a*vA*uA);}`);
+snow.material.blending=THREE.NormalBlending;
+
+/* ---------------------------------------------------- Post */
+const composer=new EffectComposer(renderer);
+composer.setPixelRatio(PR);
+composer.addPass(new RenderPass(scene,camera));
+const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),lowPower?.5:.78,.72,.95);
+composer.addPass(bloom);composer.addPass(new OutputPass());
+
+/* ---------------------------------------------------- Camera path */
+const WP=[
+ {p:[0,3.4,36],   t:[0,6.6,0]},   // hero — wide dusk
+ {p:[-17,2.6,21],t:[3,3.2,0]},   // story — side approach
+ {p:[0.5,1.95,5.4],t:[0,2.4,-4.6]}, // events — inside the pavilion
+ {p:[13,5.6,24], t:[0,2.2,2]},   // seasons — winter pull-back
+ {p:[-5.5,1.25,17.2],t:[2.5,3.6,3]}, // night — under string lights
+ {p:[-24,9,15],  t:[0,2.6,2]},   // world — high orbit
+ {p:[0,5,27],    t:[0,3.6,0]}    // reserve — golden finale
+];
+const posC=new THREE.CatmullRomCurve3(WP.map(w=>new THREE.Vector3(...w.p)),false,'catmullrom',.5);
+const tgtC=new THREE.CatmullRomCurve3(WP.map(w=>new THREE.Vector3(...w.t)),false,'catmullrom',.5);
+
+/* sky states: top, mid, bottom, fog, density, stars, hemi, exposure */
+const S=(t,m,b,f,d,s,h,e)=>({t:new THREE.Color(t),m:new THREE.Color(m),b:new THREE.Color(b),f:new THREE.Color(f),d,s,h,e});
+const ST=[
+ S('#101a38','#5e3a50','#f2a55c','#3c2832',.0125,.25,.7,1.08),
+ S('#0b1227','#412b40','#c8704b','#2c1e28',.0140,.5,.6,1.04),
+ S('#060a17','#14192f','#3a2a34','#130f17',.0160,.9,.5,1.1),
+ null, // seasons (computed)
+ S('#03050d','#0b1020','#271b24','#0c0a11',.0150,1,.42,1.12),
+ S('#04060f','#10142a','#2f2132','#0e0c15',.0130,1,.45,1.1),
+ S('#090c1b','#3c2538','#e2a55e','#2c1d24',.0115,.5,.62,1.06)
+];
+const SUM=S('#0b1226','#4a2f45','#e48b52','#33222b',.0120,.4,.62,1.06);
+const WIN=S('#0e1a30','#2c4264','#7c93b2','#2c3d55',.0300,.3,.9,1.12);
+function mixS(a,b,k){return{t:a.t.clone().lerp(b.t,k),m:a.m.clone().lerp(b.m,k),b:a.b.clone().lerp(b.b,k),f:a.f.clone().lerp(b.f,k),d:lerp(a.d,b.d,k),s:lerp(a.s,b.s,k),h:lerp(a.h,b.h,k),e:lerp(a.e,b.e,k)}}
+function stateAt(s){
+  const i=clamp(Math.floor(s),0,ST.length-2),k=s-i;
+  const get=j=>j===3?mixS(SUM,WIN,winterMix):ST[j];
+  return mixS(get(i),get(i+1),k);
+}
+const groundSummer=new THREE.Color(0x0e0c09),groundWinter=new THREE.Color(0x4a5668);
+const treeSummer=new THREE.Color(0x0b140d),treeWinter=new THREE.Color(0x2b3a44);
+const snowAmt=s=>{ // snow strength follows waypoint 3 (seasons) × winterMix
+  const d=Math.abs(s-3);return clamp(1.15-d*1.0,0,1)*winterMix;
+};
+
+/* ---------------------------------------------------- Layout -> scroll map */
+let centers=[];
+function measure(){
+  const docH=document.documentElement.scrollHeight;
+  centers=secs.map((el,i)=>{
+    const r=el.getBoundingClientRect(),c=r.top+scrollY+r.height/2;
+    return i===secs.length-1?Math.min(c,docH-innerHeight/2):c;
+  });
+  // keep strictly increasing
+  for(let i=1;i<centers.length;i++)if(centers[i]<=centers[i-1]+10)centers[i]=centers[i-1]+10;
+}
+function stateFromScroll(y){
+  const yy=y+innerHeight/2;
+  if(yy<=centers[0])return 0;
+  const L=centers.length-1;if(yy>=centers[L])return L;
+  let i=0;while(i<L-1&&yy>centers[i+1])i++;
+  const u=(yy-centers[i])/(centers[i+1]-centers[i]);
+  return i+smoother(clamp(u,0,1));
+}
+function resize(){
+  const w=innerWidth,h=innerHeight;
+  renderer.setSize(w,h,false);composer.setSize(w,h);bloom.setSize(w,h);
+  camera.aspect=w/h;camera.fov=w/h<.8?70:w/h<1.2?56:44;camera.updateProjectionMatrix();
+  const sc=h*PR/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov)/2));
+  dust.material.uniforms.uScale.value=sc;snow.material.uniforms.uScale.value=sc;
+  starU.uPR.value=PR;
+  measure();
+}
+addEventListener('resize',resize);
+new ResizeObserver(()=>measure()).observe(document.body);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{measure();});
+addEventListener('load',()=>setTimeout(measure,150));
+resize();
+
+/* ---------------------------------------------------- Loop */
+const clock=new THREE.Clock();
+let sSm=0,mx=0,my=0,smx=0,smy=0,first=true;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const tmpP=new THREE.Vector3(),tmpT=new THREE.Vector3(),look=new THREE.Vector3();
+const tint=new THREE.Color();
+let flickT=0,secOn=-1;
+
+function frame(){
+  const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+  winterMix+= (winterTarget-winterMix)*(1-Math.exp(-dt*1.6));
+  const target=stateFromScroll(scrollY);
+  sSm+=(target-sSm)*(1-Math.exp(-dt*3.2));
+  const u=clamp(sSm/(WP.length-1),0,1);
+  posC.getPoint(u,tmpP);tgtC.getPoint(u,tmpT);
+  smx+=(mx-smx)*(1-Math.exp(-dt*2.5));smy+=(my-smy)*(1-Math.exp(-dt*2.5));
+  camera.position.set(tmpP.x+smx*1.4+Math.sin(t*.18)*.35,tmpP.y-smy*.6+Math.sin(t*.23)*.12,tmpP.z+Math.cos(t*.15)*.3);
+  look.set(tmpT.x+smx*1.2,tmpT.y-smy*.5,tmpT.z);camera.lookAt(look);
+
+  const st=stateAt(sSm);
+  skyU.uTop.value.copy(st.t);skyU.uMid.value.copy(st.m);skyU.uBot.value.copy(st.b);
+  scene.fog.color.copy(st.f);scene.fog.density=st.d;
+  starU.uVis.value=st.s;hemi.intensity=st.h;renderer.toneMappingExposure=st.e;
+  moon.visible=st.s>.2;moonHalo.visible=moon.visible;moonHalo.material.opacity=.55*clamp(st.s,0,1);
+  // winter dressing
+  groundMat.color.copy(groundSummer).lerp(groundWinter,winterMix*.0+snowAmt(sSm)*1);
+  window.__forest.color.copy(treeSummer).lerp(treeWinter,snowAmt(sSm));
+  const sw=snowAmt(sSm);roofSnow.scale.y=Math.max(.001,sw);roofSnow.position.y=5.42+sw*.28;
+  snow.material.uniforms.uA.value=sw;snow.visible=sw>.01;
+  // water sky tint follows the sky
+  waterU.uSky.value.copy(st.m).multiplyScalar(.8);waterU.uTime.value=t;
+  // twinkles
+  starU.uTime.value=t;dust.material.uniforms.uTime.value=t;snow.material.uniforms.uTime.value=t;
+  flickT=t;
+  chandL.forEach((l,i)=>l.intensity=9*(0.96+.04*Math.sin(t*7+i*2)+.02*Math.sin(t*13+i)));
+  const col=new THREE.Color();
+  for(let i=0;i<bulbCount;i++){const k=.78+.22*Math.sin(t*2.2+i*1.7);col.setRGB(5*k,3*k,1.2*k);bulbs.setColorAt(i,col)}
+  bulbs.instanceColor.needsUpdate=true;
+  palmG.forEach(f=>{f.rotation.z+=Math.sin(t*.9+f.userData.ph)*.0007});
+  ring.rotation.z=t*.05;
+
+  // nav / rail state
+  const sec=Math.round(sSm);
+  if(sec!==secOn){secOn=sec;railLinks.forEach((a,i)=>a.classList.toggle('on',i===sec))}
+  nav.classList.toggle('scrolled',scrollY>40);
+
+  composer.render();
+  if(!isTouch){cx+=(tx-cx)*.16;cy+=(ty-cy)*.16;cur2.style.transform=`translate(${cx}px,${cy}px)`}
+  if(first){first=false;finishLoad()}
+  requestAnimationFrame(frame);
+}
+
+/* preloader */
+const preBar=$('#preBar');let pp=0;
+const t0=performance.now();
+function finishLoad(){
+  window.__glReady=true;
+  const minShow=2600;
+  const wait=Math.max(0,minShow-(performance.now()-t0));
+  const iv=setInterval(()=>{pp=Math.min(100,pp+4);preBar.style.transform=`scaleX(${pp/100})`;if(pp>=100)clearInterval(iv)},wait/28);
+  setTimeout(()=>{preBar.style.transform='scaleX(1)';
+    setTimeout(()=>{$('#pre').classList.add('done');
+      setTimeout(()=>{$$('#hero .rv,#hero .rv-split').forEach(e=>e.classList.add('in'))},350);
+    },300)},wait);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
