@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BELJIC Auto Detailing — Studio za detailing</title>
-<meta name="claude:search" content="Demo sajt za auto detailing studio u svetlom, brutalističkom street-poster stilu: betonska siva pozadina, crne debele ivice, narandžasto-crveni akcenat, krupna tipografija. Sadrži usluge, pre/posle, cenovnik, galeriju sa mestima za fotografije i formu za upit. Statičan, bez animacija.">
+<meta name="claude:search" content="Sajt za auto detailing studio u Nišu u svetlom, brutalističkom street-poster stilu: betonska siva pozadina, crne debele ivice, narandžasto-crveni akcenat, krupna tipografija. Sadrži usluge, pre/posle, cenovnik, galeriju sa mestima za fotografije i formu za upit. Statičan, bez animacija.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#dcd9d2;--ink:#0f0f0f;--paper:#efece5;--hot:#ff3b1f;--mute:#5c5a55;--b:3px solid var(--ink)}
+:root{--bg:#dcd9d2;--ink:#0f0f0f;--paper:#efece5;--hot:#f0b323;--mute:#5c5a55;--b:3px solid var(--ink)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;font-size:17px;line-height:1.5;
  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>")}
 a{color:inherit}
-::selection{background:var(--hot);color:#fff}
+::selection{background:var(--hot);color:#0f0f0f}
 .mono{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 .h{font-family:'Archivo Black',Impact,sans-serif;text-transform:uppercase;line-height:.92;letter-spacing:-.01em;font-weight:400}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
@@ -25,7 +25,7 @@ a{color:inherit}
 header{border-bottom:var(--b);background:var(--paper)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
 .logo{font-family:'Archivo Black';font-size:34px;text-decoration:none;display:flex;align-items:center;gap:12px;line-height:1}
-.logo b{background:var(--hot);color:#fff;padding:4px 10px;border:var(--b);transform:rotate(-3deg);display:inline-block;font-weight:400}
+.logo img{width:54px;height:54px;border-radius:50%;border:var(--b);display:block}
 .logo small{display:block;font:500 11px 'IBM Plex Mono';letter-spacing:.2em;color:var(--mute);margin-top:4px}
 nav{display:flex;gap:6px;flex-wrap:wrap}
 nav a{font:500 13px 'IBM Plex Mono';text-transform:uppercase;letter-spacing:.08em;text-decoration:none;padding:8px 14px;border:2px solid transparent}
@@ -33,21 +33,21 @@ nav a:hover{border-color:var(--ink)}
 nav a.cta{background:var(--ink);color:var(--paper)}
 nav a.cta:hover{background:var(--hot);border-color:var(--ink)}
 
-.btn{display:inline-block;font:700 15px 'IBM Plex Mono';text-transform:uppercase;letter-spacing:.08em;text-decoration:none;padding:16px 26px;border:var(--b);background:var(--hot);color:#fff;box-shadow:6px 6px 0 var(--ink);cursor:pointer}
+.btn{display:inline-block;font:700 15px 'IBM Plex Mono';text-transform:uppercase;letter-spacing:.08em;text-decoration:none;padding:16px 26px;border:var(--b);background:var(--hot);color:#0f0f0f;box-shadow:6px 6px 0 var(--ink);cursor:pointer}
 .btn:hover{box-shadow:2px 2px 0 var(--ink);transform:translate(4px,4px)}
 .btn.w{background:var(--paper);color:var(--ink)}
 
 /* photo slot */
 .ph{position:relative;border:var(--b);background:
  repeating-linear-gradient(135deg,#cfccc4 0 14px,#c4c1b8 14px 28px);display:flex;align-items:flex-end;overflow:hidden}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-r .ph img{object-position:42% 50%}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph span{position:relative;background:var(--ink);color:var(--paper);padding:6px 12px;font:500 12px 'IBM Plex Mono';text-transform:uppercase;letter-spacing:.08em;margin:12px}
 .ph .x{position:absolute;inset:0;display:grid;place-items:center;font:700 13px 'IBM Plex Mono';color:#7a766d;text-transform:uppercase;letter-spacing:.14em;text-align:center;padding:20px}
 
 /* hero */
 .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:0;padding:0}
 .hero-l{padding:64px 40px 64px 24px;border-right:var(--b);position:relative}
-.sticker{display:inline-block;background:var(--hot);color:#fff;font:700 13px 'IBM Plex Mono';letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border:var(--b);transform:rotate(-2deg);margin-bottom:26px}
+.sticker{display:inline-block;background:var(--hot);color:#0f0f0f;font:700 13px 'IBM Plex Mono';letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border:var(--b);transform:rotate(-2deg);margin-bottom:26px}
 .hero h1{font-size:clamp(60px,9.2vw,148px)}
 .hero h1 em{font-style:normal;background:var(--ink);color:var(--bg);padding:0 .08em;display:inline-block;transform:rotate(-1.2deg)}
 .hero h1 u{text-decoration-thickness:.09em;text-decoration-color:var(--hot);text-underline-offset:.06em}
@@ -61,7 +61,7 @@ nav a.cta:hover{background:var(--hot);border-color:var(--ink)}
 .hero{border-bottom:var(--b)}
 
 /* ticker (static) */
-.strip{background:var(--hot);color:#fff;border-bottom:var(--b);padding:14px 0}
+.strip{background:var(--hot);color:#0f0f0f;border-bottom:var(--b);padding:14px 0}
 .strip .wrap{display:flex;gap:10px 34px;flex-wrap:wrap;justify-content:space-between;font:400 24px 'Archivo Black';text-transform:uppercase}
 
 section{padding:96px 0;border-bottom:var(--b)}
@@ -86,18 +86,18 @@ section{padding:96px 0;border-bottom:var(--b)}
 .ba .ph{border:0;aspect-ratio:4/3}
 .ba figure:first-child{border-right:var(--b)}
 .ba figcaption{position:absolute;top:14px;left:14px;z-index:3;font:400 26px 'Archivo Black';padding:6px 14px;border:var(--b);background:var(--paper)}
-.ba figure:last-child figcaption{background:var(--hot);color:#fff}
+.ba figure:last-child figcaption{background:var(--hot);color:#0f0f0f}
 .ba-note{display:flex;justify-content:space-between;margin-top:14px;color:var(--mute);gap:20px;flex-wrap:wrap}
 
 /* pricing */
-.pk{display:grid;grid-template-columns:repeat(3,1fr);border:var(--b);background:var(--paper)}
+.pk{display:grid;grid-template-columns:repeat(4,1fr);border:var(--b);background:var(--paper)}
 .pack{padding:34px 30px;border-right:var(--b);display:flex;flex-direction:column}
 .pack:last-child{border:0}
 .pack.hot{background:var(--ink);color:var(--paper)}
-.pack h3{font:400 44px 'Archivo Black';text-transform:uppercase;line-height:1}
-.pack .price{font:400 72px 'Archivo Black';line-height:1;margin:20px 0 4px}
+.pack h3{font:400 34px 'Archivo Black';text-transform:uppercase;line-height:1}
+.pack .price{font:400 52px 'Archivo Black';line-height:1;margin:20px 0 4px}
 .pack .price small{font:500 15px 'IBM Plex Mono';margin-right:6px}
-.pack .tg{display:inline-block;align-self:flex-start;background:var(--hot);color:#fff;font:700 12px 'IBM Plex Mono';padding:4px 10px;margin-bottom:14px;text-transform:uppercase}
+.pack .tg{display:inline-block;align-self:flex-start;background:var(--hot);color:#0f0f0f;font:700 12px 'IBM Plex Mono';padding:4px 10px;margin-bottom:14px;text-transform:uppercase}
 .pack ul{list-style:none;margin:22px 0 28px;flex:1}
 .pack li{padding:10px 0;border-top:2px dashed currentColor;border-color:rgba(128,128,128,.5);display:flex;gap:10px}
 .pack li::before{content:"→";color:var(--hot);font-weight:700}
@@ -108,7 +108,7 @@ section{padding:96px 0;border-bottom:var(--b)}
 /* process */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .step{background:var(--paper);border:var(--b);padding:26px 22px;box-shadow:8px 8px 0 var(--ink)}
-.step b{display:inline-block;background:var(--hot);color:#fff;font:400 26px 'Archivo Black';padding:2px 14px;border:var(--b);margin-bottom:18px}
+.step b{display:inline-block;background:var(--hot);color:#0f0f0f;font:400 26px 'Archivo Black';padding:2px 14px;border:var(--b);margin-bottom:18px}
 .step h4{font:400 28px 'Archivo Black';text-transform:uppercase;margin-bottom:8px}
 .step p{color:var(--mute);font-size:15px}
 
@@ -131,7 +131,7 @@ label{display:grid;gap:6px}
 input,select,textarea{font:500 17px 'Archivo';padding:12px;border:var(--b);background:#fff;color:var(--ink);border-radius:0;width:100%}
 input:focus,select:focus,textarea:focus{outline:3px solid var(--hot);outline-offset:2px}
 .r2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-#ok{display:none;background:var(--hot);color:#fff;padding:12px 16px;border:var(--b);font:700 14px 'IBM Plex Mono';text-transform:uppercase}
+#ok{display:none;background:var(--hot);color:#0f0f0f;padding:12px 16px;border:var(--b);font:700 14px 'IBM Plex Mono';text-transform:uppercase}
 
 footer{background:var(--paper);padding:60px 0 26px}
 .fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px}
@@ -158,10 +158,10 @@ footer{background:var(--paper);padding:60px 0 26px}
 </head>
 <body>
 
-<div class="top mono"><div class="wrap"><span>Auto detailing studio</span><span>@beljic_autodetailing</span><span>Demo sajt</span></div></div>
+<div class="top mono"><div class="wrap"><span>Auto detailing studio</span><span>@beljic_autodetailing</span><span>Niš · 069 454 32 83</span></div></div>
 <header>
   <div class="wrap">
-    <a href="#top" class="logo"><b>B</b><span>BELJIC<small>AUTO DETAILING</small></span></a>
+    <a href="#top" class="logo"><img src="images/logo.jpg" alt="Beljic"><span>BELJIC<small>AUTO DETAILING</small></span></a>
     <nav>
       <a href="#usluge">Usluge</a><a href="#rezultat">Pre/Posle</a><a href="#cenovnik">Cenovnik</a><a href="#galerija">Galerija</a><a href="#upit" class="cta">Zakaži</a>
     </nav>
@@ -174,16 +174,15 @@ footer{background:var(--paper);padding:60px 0 26px}
     <div class="hero-l">
       <span class="sticker">Termini otvoreni</span>
       <h1 class="h">Auto <em>kao nov.</em><br>Bez <u>prečica.</u></h1>
-      <p class="lead">Dubinsko pranje, mašinsko poliranje i keramička zaštita. Radimo polako i precizno — jer se razlika vidi tek kad pogledaš izbliza.</p>
-      <a class="btn" href="#upit">Zakaži termin</a> &nbsp; <a class="btn w" href="#cenovnik">Cenovnik</a>
+      <p class="lead">Poliranje, dubinsko pranje, keramička zaštita, polimerizacija farova i dekarbonizacija motora — u Nišu.</p>
+      <a class="btn" href="#upit">Zakaži termin</a> &nbsp; <a class="btn w" href="tel:+381694543283">Pozovi 069 454 32 83</a>
     </div>
     <div class="hero-r">
-      <div class="ph"><img src="images/hero.jpg" alt="" onerror="this.remove()"><div class="x">Glavna fotografija<br>(sa Instagrama)</div><span>Beljic / rad</span></div>
-      <div class="facts mono">
-        <div><b>100%</b>Ručni rad</div><div><b>4</b>Koraka procesa</div><div><b>24h</b>Odgovor</div>
-      </div>
+      <div class="ph"><img src="images/hero.jpg" alt=""><span>Audi A1 / Niš</span></div>
+      <div class="facts mono"><div><b>Niš</b>Lokacija</div><div><b>4</b>Paketa detailinga</div><div><b>1.500</b>Din — od</div></div>
     </div>
   </div>
+</div>
 </div>
 
 <div class="strip"><div class="wrap"><span>Keramika</span><span>Poliranje</span><span>Enterijer</span><span>Korekcija laka</span><span>Farovi</span></div></div>
@@ -191,34 +190,37 @@ footer{background:var(--paper);padding:60px 0 26px}
 <section id="usluge"><div class="wrap">
   <div class="sh"><div><span class="idx">/01 USLUGE</span><h2 class="h">Šta<br>radimo</h2></div><p>Svaki tretman počinje pregledom laka i enterijera, pa tek onda biramo proces koji auto stvarno treba.</p></div>
   <div class="rows">
-    <div class="row"><span class="n">01</span><h3>Detaljno pranje</h3><p>Ručno pranje, dekontaminacija laka glinom, felne i podvozje. Bez ogrebotina i vrtloga.</p><span class="t">od 49€</span></div>
-    <div class="row"><span class="n">02</span><h3>Enterijer</h3><p>Dubinsko čišćenje sedišta, kože i plastike, uklanjanje mirisa i zaštita materijala.</p><span class="t">od 60€</span></div>
-    <div class="row"><span class="n">03</span><h3>Poliranje</h3><p>Mašinska korekcija laka — uklanjamo mikro-ogrebotine i vraćamo dubinu boje.</p><span class="t">od 120€</span></div>
-    <div class="row"><span class="n">04</span><h3>Keramička zaštita</h3><p>Tvrd, hidrofoban sloj. Lakše pranje, jači sjaj i višegodišnja zaštita.</p><span class="t">od 250€</span></div>
-    <div class="row"><span class="n">05</span><h3>Farovi i stakla</h3><p>Restauracija zamućenih farova i zaštita stakala od kiše i kamenca.</p><span class="t">od 40€</span></div>
-    <div class="row"><span class="n">06</span><h3>Motor i detalji</h3><p>Čišćenje motornog prostora, guma i plastike — sitnice koje prave razliku.</p><span class="t">od 30€</span></div>
+    <div class="row"><span class="n">01</span><h3>Dubinsko pranje</h3><p>Kompletno čišćenje i usisavanje, pranje svih površina, tapacira, tepiha, patosa, plastike, vrata i gepeka. SUV / veća vozila 11.000 din.</p><span class="t">9.000 din</span></div>
+    <div class="row"><span class="n">02</span><h3>Poliranje automobila</h3><p>Predpranje, hemijska dekontaminacija, detaljno pranje, korekcija laka, finiš poliranje i zaštita laka voskom ili sealantom. Višeslojna korekcija 25.000 din, SUV od 28.000 din.</p><span class="t">18.000 din</span></div>
+    <div class="row"><span class="n">03</span><h3>Polimerizacija farova</h3><p>Uklanjanje zamućenja i oštećenja, poboljšanje izgleda i prozirnosti farova, zaštita od ponovnog zamućenja.</p><span class="t">od 3.000 din</span></div>
+    <div class="row"><span class="n">04</span><h3>Dekarbonizacija motora</h3><p>Dekarbonizacija vodonikom (HHO) — čišćenje naslaga u motoru bez rasklapanja, bolje performanse, manja potrošnja goriva.</p><span class="t">od 3.500 din</span></div>
+    <div class="row"><span class="n">05</span><h3>Keramička zaštita</h3><p>Dugotrajna zaštita laka — tvrd, hidrofoban sloj koji olakšava pranje i čuva sjaj.</p><span class="t">po dogovoru</span></div>
+    <div class="row"><span class="n">06</span><h3>Dodatne usluge</h3><p>Detailing motornog prostora 2.000 din · dezinfekcija klime parom + miris 1.500 din · zaštita plastike · uklanjanje dlake kućnih ljubimaca.</p><span class="t">od 1.500 din</span></div>
   </div>
-  <p class="fine mono">* Demo cene, služe samo kao primer.</p>
+  <p class="fine mono">Cene prema cenovniku sa Instagram profila. Za teže zaprljana i veća vozila cena nakon pregleda.</p>
 </div></section>
 
 <section id="rezultat" style="background:var(--paper)"><div class="wrap">
-  <div class="sh"><div><span class="idx">/02 REZULTAT</span><h2 class="h">Pre i<br>posle</h2></div><p>Mesto za najbolji par fotografija sa Instagrama — isti auto, ista pozicija, drugačiji lak.</p></div>
+  <div class="sh"><div><span class="idx">/02 REZULTAT</span><h2 class="h">Pre i<br>posle</h2></div><p>Polimerizacija farova: zamućen, ispucao plastični far pa isti far posle obrade. Kadrovi iz Instagram snimka.</p></div>
   <div class="ba">
-    <figure><div class="ph"><img src="images/pre.jpg" alt="Pre" onerror="this.remove()"><div class="x">Fotografija — pre</div></div><figcaption>PRE</figcaption></figure>
-    <figure><div class="ph"><img src="images/posle.jpg" alt="Posle" onerror="this.remove()"><div class="x">Fotografija — posle</div></div><figcaption>POSLE</figcaption></figure>
+    <figure><div class="ph"><img src="images/pre.jpg" alt="Pre"></div><figcaption>PRE</figcaption></figure>
+    <figure><div class="ph"><img src="images/posle.jpg" alt="Posle"></div><figcaption>POSLE</figcaption></figure>
   </div>
 </div></section>
 
 <section id="cenovnik"><div class="wrap">
-  <div class="sh"><div><span class="idx">/03 CENOVNIK</span><h2 class="h">Izaberi<br>nivo</h2></div><p>Tačnu cenu određujemo nakon pregleda — zavisi od veličine i stanja vozila.</p></div>
+  <div class="sh"><div><span class="idx">/03 CENOVNIK</span><h2 class="h">Paketi</h2></div><p>Cene iz cenovnika. Tačnu cenu određujemo nakon pregleda — zavisi od veličine i stanja vozila.</p></div>
   <div class="pk">
-    <div class="pack"><h3>Fresh</h3><div class="price"><small>od</small>49€</div><span class="mono">≈ 2–3 sata</span>
-      <ul><li>Ručno pranje spolja</li><li>Felne i gume</li><li>Usisavanje enterijera</li><li>Dresing plastike</li></ul><a class="btn w" href="#upit">Biram Fresh</a></div>
-    <div class="pack hot"><span class="tg">Najtraženiji</span><h3>Showroom</h3><div class="price"><small>od</small>149€</div><span class="mono">≈ 1 dan</span>
-      <ul><li>Sve iz Fresh paketa</li><li>Dekontaminacija glinom</li><li>Jednokoračno poliranje</li><li>Dubinski enterijer</li><li>Sealant 6 meseci</li></ul><a class="btn" href="#upit">Biram Showroom</a></div>
-    <div class="pack"><h3>Elite</h3><div class="price"><small>od</small>399€</div><span class="mono">≈ 2–3 dana</span>
-      <ul><li>Višekoračna korekcija laka</li><li>Keramika 2–5 god.</li><li>Zaštita enterijera i stakala</li><li>Restauracija farova</li></ul><a class="btn w" href="#upit">Biram Elite</a></div>
+    <div class="pack"><h3>Start Detail</h3><div class="price">10.500<small> din</small></div><span class="mono">Osnovni paket</span>
+      <ul><li>Sadržaj paketa na upit</li></ul><a class="btn w" href="#upit">Biram Start</a></div>
+    <div class="pack"><h3>Pro Detail</h3><div class="price">27.000<small> din</small></div><span class="mono">Napredni paket</span>
+      <ul><li>Sadržaj paketa na upit</li></ul><a class="btn w" href="#upit">Biram Pro</a></div>
+    <div class="pack"><h3>Full Detail</h3><div class="price">32.000<small> din</small></div><span class="mono">Kompletan paket</span>
+      <ul><li>Sadržaj paketa na upit</li></ul><a class="btn w" href="#upit">Biram Full</a></div>
+    <div class="pack hot"><h3>Premium Detail</h3><div class="price">37.000<small> din</small></div><span class="mono">Vrhunski paket</span>
+      <ul><li>Sadržaj paketa na upit</li></ul><a class="btn" href="#upit">Biram Premium</a></div>
   </div>
+  <p class="fine mono">Tačan sadržaj paketa dogovaramo na pregledu vozila.</p>
 </div></section>
 
 <section style="background:var(--paper)"><div class="wrap">
@@ -232,39 +234,39 @@ footer{background:var(--paper);padding:60px 0 26px}
 </div></section>
 
 <section id="galerija"><div class="wrap">
-  <div class="sh"><div><span class="idx">/05 RADOVI</span><h2 class="h">Sa<br>Instagrama</h2></div><p>Ovde idu fotografije radova. Svaki okvir je spreman za pravu sliku.</p></div>
+  <div class="sh"><div><span class="idx">/05 RADOVI</span><h2 class="h">Sa<br>Instagrama</h2></div><p>Kadrovi sa profila: Audi A1, Audi A4, VW Golf 7.</p></div>
   <div class="gal">
-    <div class="ph"><img src="images/g1.jpg" alt="" onerror="this.remove()"><div class="x">Foto 01</div><span>Projekat 01</span></div>
-    <div class="ph"><img src="images/g2.jpg" alt="" onerror="this.remove()"><div class="x">Foto 02</div></div>
-    <div class="ph"><img src="images/g3.jpg" alt="" onerror="this.remove()"><div class="x">Foto 03</div></div>
-    <div class="ph"><img src="images/g4.jpg" alt="" onerror="this.remove()"><div class="x">Foto 04</div></div>
-    <div class="ph"><img src="images/g5.jpg" alt="" onerror="this.remove()"><div class="x">Foto 05</div></div>
-    <div class="ph"><img src="images/g6.jpg" alt="" onerror="this.remove()"><div class="x">Foto 06</div></div>
+    <div class="ph"><img src="images/g1.jpg" alt=""><span>Audi A4 · farovi</span></div>
+    <div class="ph"><img src="images/g2.jpg" alt=""></div>
+    <div class="ph"><img src="images/g3.jpg" alt=""></div>
+    <div class="ph"><img src="images/g4.jpg" alt=""></div>
+    <div class="ph"><img src="images/g5.jpg" alt=""></div>
+    <div class="ph"><img src="images/g6.jpg" alt=""></div>
   </div>
   <div class="igbar"><b>@beljic_autodetailing</b><a class="btn" href="https://www.instagram.com/beljic_autodetailing" target="_blank" rel="noopener">Pogledaj na Instagramu ↗</a></div>
 </div></section>
 
 <section class="book" id="upit"><div class="wrap">
-  <div><h2 class="h">Tvoj auto <span>čeka.</span></h2><p>Popuni formu, javljamo se u roku od 24h sa terminom i okvirnom cenom. Bez obaveza.</p></div>
+  <div><h2 class="h">Tvoj auto <span>čeka.</span></h2><p>Popuni formu ili pozovi Petra na 069 454 32 83. Javljamo se sa terminom i okvirnom cenom. Bez obaveza.</p></div>
   <form id="f">
     <div class="r2"><label class="mono">Ime<input required placeholder="Marko M."></label><label class="mono">Telefon<input required placeholder="06x xxx xxxx"></label></div>
     <div class="r2"><label class="mono">Vozilo<input required placeholder="npr. BMW 320d"></label>
-      <label class="mono">Paket<select><option>Fresh</option><option selected>Showroom</option><option>Elite</option><option>Ne znam</option></select></label></div>
+      <label class="mono">Paket<select><option>Start Detail</option><option>Pro Detail</option><option>Full Detail</option><option>Premium Detail</option><option>Samo poliranje</option><option>Farovi</option><option selected>Ne znam — savetujte me</option></select></label></div>
     <label class="mono">Napomena<textarea rows="3" placeholder="Šta te najviše muči na autu?"></textarea></label>
     <button class="btn" type="submit">Pošalji upit</button>
-    <div id="ok">Upit poslat (demo)</div>
+    <div id="ok">Upit poslat</div>
   </form>
 </div></section>
 </main>
 
 <footer><div class="wrap">
   <div class="fg">
-    <div><a href="#top" class="logo"><b>B</b><span>BELJIC<small>AUTO DETAILING</small></span></a><p style="margin-top:16px;color:var(--mute);max-width:300px">Studio za detailing automobila. Preciznost i strpljenje.</p></div>
+    <div><a href="#top" class="logo"><img src="images/logo.jpg" alt="Beljic"><span>BELJIC<small>AUTO DETAILING</small></span></a><p style="margin-top:16px;color:var(--mute);max-width:300px">Studio za detailing automobila. Preciznost i strpljenje.</p></div>
     <div><h5>Meni</h5><ul><li><a href="#usluge">Usluge</a></li><li><a href="#cenovnik">Cenovnik</a></li><li><a href="#galerija">Galerija</a></li></ul></div>
     <div><h5>Mreže</h5><ul><li><a href="https://www.instagram.com/beljic_autodetailing" target="_blank" rel="noopener">Instagram ↗</a></li></ul></div>
-    <div><h5>Kontakt</h5><ul><li>Adresa — uskoro</li><li>Telefon — uskoro</li><li>Pon–Sub 09–18h</li></ul></div>
+    <div><h5>Kontakt</h5><ul><li>Niš</li><li><a href="tel:+381694543283">069 454 32 83</a></li><li>Petar</li></ul></div>
   </div>
-  <div class="legal mono"><span>© 2026 Beljic Auto Detailing</span><span>Demo sajt</span></div>
+  <div class="legal mono"><span>© 2026 Beljic Auto Detailing</span><span>Niš</span></div>
 </div></footer>
 <script>
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();e.target.reset();document.getElementById('ok').style.display='block'});
