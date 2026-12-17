@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BELJIC Auto Detailing — Sjaj koji zaustavlja ulicu</title>
+<meta name="claude:search" content="Demo sajt za auto detailing studio u urbanom stilu: tamna betonska estetika, neon žuta boja, velika tipografija. Sadrži usluge, before/after slajder, pakete, proces rada, galeriju i formu za rezervaciju. Alternativni nazivi: car detailing landing page, street style auto studio.">
+<meta name="description" content="Beljic Auto Detailing — dubinsko pranje, mašinsko poliranje i keramička zaštita. Demo sajt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0c; --bg2:#121214; --line:#2a2a2e; --txt:#f2f0ea; --mute:#8d8d93;
+  --acid:#d7ff00; --paint:#d7ff00;
+  --display:'Anton','Impact','Arial Narrow',sans-serif;
+  --body:'Space Grotesk',system-ui,sans-serif;
+  --mono:'Space Mono',ui-monospace,monospace;
+  --marker:'Permanent Marker','Comic Sans MS',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--body);line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--acid);color:#000}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.disp{font-family:var(--display);text-transform:uppercase;line-height:.9;letter-spacing:.01em;font-weight:400}
+.acid{color:var(--acid)}
+.outline{color:transparent;-webkit-text-stroke:2px var(--txt)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:.3s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(11,11,12,.88);backdrop-filter:blur(12px);border-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:28px;letter-spacing:.04em}
+.logo i{display:inline-block;width:26px;height:26px;background:var(--acid);clip-path:polygon(0 0,100% 0,100% 62%,62% 100%,0 100%);}
+.logo small{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--mute);display:block;margin-top:-4px}
+.links{display:flex;gap:34px}
+.links a{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;position:relative;padding:6px 0}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--acid);transition:.3s}
+.links a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--acid);color:#000;font-family:var(--display);font-size:20px;letter-spacing:.06em;text-transform:uppercase;padding:14px 26px;border:0;cursor:pointer;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));transition:.25s}
+.btn:hover{background:#fff;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--txt);box-shadow:inset 0 0 0 2px var(--txt);clip-path:none}
+.btn.ghost:hover{background:var(--txt);color:#000}
+.burger{display:none;background:none;border:2px solid var(--txt);color:var(--txt);width:44px;height:44px;font-size:20px;cursor:pointer}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;padding:120px 0 80px;display:flex;align-items:center;overflow:hidden;
+  background:
+   radial-gradient(900px 500px at 75% 60%,rgba(215,255,0,.10),transparent 60%),
+   linear-gradient(var(--bg),#0e0e10)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:80px 80px;opacity:.35;
+  mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%)}
+#glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(215,255,0,.18),transparent 65%);pointer-events:none;transform:translate(-50%,-50%);left:70%;top:50%;transition:left .25s,top .25s}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center}
+.tag{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line);padding:7px 14px;color:var(--mute);margin-bottom:26px;background:rgba(0,0,0,.4)}
+.tag b{width:8px;height:8px;border-radius:50%;background:var(--acid);box-shadow:0 0 12px var(--acid);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.hero h1{font-size:clamp(64px,10.5vw,170px);position:relative}
+.hero h1>span{display:block}
+.hero h1 .tagline{display:inline-block;font-family:var(--marker);text-transform:none;font-size:.2em;color:var(--acid);transform:rotate(-4deg);display:inline-block;position:absolute;left:min(62%,420px);bottom:.05em;letter-spacing:0;line-height:1;text-shadow:0 2px 0 #000}
+.hero p.lead{max-width:520px;color:#c9c7c0;font-size:18px;margin:34px 0 36px}
+.cta{display:flex;gap:16px;flex-wrap:wrap}
+.hero-car{position:relative}
+.hero-car .car{width:140%;margin-left:-35%;filter:drop-shadow(0 40px 40px rgba(0,0,0,.7));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.floor{position:absolute;left:-20%;right:-10%;bottom:6%;height:40px;background:radial-gradient(ellipse at center,rgba(215,255,0,.35),transparent 70%);filter:blur(10px)}
+.swatches{display:flex;align-items:center;gap:12px;margin-top:10px;justify-content:flex-end;position:relative;z-index:3}
+.swatches span{color:var(--mute);margin-right:6px}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;background:var(--c);transition:.2s;padding:0}
+.sw:hover,.sw.on{transform:scale(1.18);border-color:#fff}
+.badge{position:absolute;right:0;top:-30px;width:140px;height:140px;z-index:3}
+.badge svg{width:100%;height:100%;animation:spin 18s linear infinite}
+.badge .core{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:34px;color:var(--acid)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scroll{position:absolute;left:28px;bottom:28px;display:flex;align-items:center;gap:12px;color:var(--mute)}
+.scroll i{display:block;width:1px;height:46px;background:linear-gradient(var(--acid),transparent);animation:drop 1.8s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.coords{position:absolute;right:28px;bottom:28px;color:var(--mute);text-align:right}
+
+/* car svg */
+.car .sweep{animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateX(-900px)}55%,100%{transform:translateX(1000px)}}
+.car .paint{fill:var(--paint);transition:fill .5s}
+.car .gloss{fill:url(#none)}
+
+/* TAPE */
+.tape{background:var(--acid);color:#000;transform:rotate(-1.6deg);margin:-30px -20px 0;padding:16px 0;position:relative;z-index:5;overflow:hidden;border-block:3px solid #000;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.tape.alt{background:#0b0b0c;color:var(--acid);transform:rotate(1.2deg);margin-top:-12px;border-color:var(--acid);z-index:4}
+.track{display:flex;gap:40px;white-space:nowrap;width:max-content;animation:marq 32s linear infinite;font-family:var(--display);font-size:32px;letter-spacing:.05em;text-transform:uppercase}
+.tape.alt .track{animation-direction:reverse;animation-duration:40s}
+.track span::after{content:"✦";margin-left:40px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+section{position:relative;padding:130px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:60px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(48px,7vw,110px)}
+.sec-h p{max-width:380px;color:var(--mute)}
+.num{color:var(--acid);margin-bottom:14px;display:block}
+
+/* SERVICES */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.card{position:relative;padding:36px 30px 40px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:300px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:.35s;cursor:default}
+.card::before{content:"";position:absolute;inset:0;background:var(--acid);transform:translateY(101%);transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:0}
+.card:hover::before{transform:none}
+.card>*{position:relative;z-index:1;transition:color .3s}
+.card:hover{color:#000}
+.card:hover p,.card:hover .mono{color:#000}
+.card .n{font-family:var(--display);font-size:20px;color:var(--acid)}
+.card:hover .n{color:#000}
+.card svg{width:54px;height:54px;stroke:currentColor;fill:none;stroke-width:1.6;margin:18px 0}
+.card h3{font-family:var(--display);font-size:38px;text-transform:uppercase;line-height:1;font-weight:400;margin-bottom:10px}
+.card p{color:var(--mute);font-size:15px}
+
+/* BEFORE AFTER */
+.ba-sec{background:var(--bg2);overflow:hidden}
+.ba-sec::before{content:"RESULT";position:absolute;right:-20px;top:30px;font-family:var(--display);font-size:22vw;color:rgba(255,255,255,.025);line-height:.8;pointer-events:none}
+.ba{position:relative;aspect-ratio:16/8;max-height:640px;width:100%;overflow:hidden;border:2px solid var(--line);user-select:none;touch-action:pan-y;cursor:ew-resize;
+  background:
+   linear-gradient(180deg,#17171a 0 62%,#0c0c0d 62%),#111}
+.ba .layer{position:absolute;inset:0;display:grid;place-items:center}
+.ba .layer .car{width:78%;margin-top:6%}
+.ba .stage-lines{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(255,255,255,.04) 118px 120px)}
+.ba .light{position:absolute;top:0;left:10%;right:10%;height:10px;background:#fff;filter:blur(6px);opacity:.0}
+.ba .after{background:radial-gradient(60% 60% at 50% 70%,rgba(215,255,0,.22),transparent 70%),linear-gradient(180deg,#1b1c20 0 62%,#0d0d0e 62%)}
+.ba .after .light{opacity:.7}
+.ba .before{clip-path:inset(0 50% 0 0);background:linear-gradient(180deg,#141413 0 62%,#080808 62%);filter:none}
+.ba .before .car{filter:grayscale(.85) brightness(.55) contrast(1.1)}
+.ba .before .dirt{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.9;
+  background:
+   radial-gradient(circle at 20% 70%,rgba(80,60,30,.7) 0 4px,transparent 5px),
+   radial-gradient(circle at 60% 55%,rgba(70,55,30,.6) 0 6px,transparent 7px),
+   radial-gradient(circle at 75% 78%,rgba(70,55,30,.7) 0 3px,transparent 4px),
+   radial-gradient(40% 25% at 50% 80%,rgba(60,45,25,.6),transparent 70%);
+  background-size:140px 120px,170px 150px,90px 80px,100% 100%}
+.ba .lbl{position:absolute;top:22px;padding:8px 16px;font-family:var(--display);font-size:24px;letter-spacing:.06em;z-index:4}
+.ba .lbl.l{left:22px;background:#000;color:#fff;border:1px solid #444}
+.ba .lbl.r{right:22px;background:var(--acid);color:#000}
+.handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--acid);z-index:5;transform:translateX(-50%);box-shadow:0 0 22px var(--acid)}
+.handle::after{content:"◀ ▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--acid);color:#000;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:13px;letter-spacing:2px;box-shadow:0 0 0 8px rgba(215,255,0,.2)}
+.ba-note{margin-top:18px;color:var(--mute);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* PACKAGES */
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.pack{background:var(--bg2);border:1px solid var(--line);padding:38px 32px;position:relative;display:flex;flex-direction:column;transition:.3s}
+.pack:hover{transform:translateY(-8px);border-color:var(--acid)}
+.pack.hot{background:var(--acid);color:#000;border-color:var(--acid)}
+.pack.hot .mono,.pack.hot li{color:#000}
+.pack .ribbon{position:absolute;top:-14px;right:22px;background:#000;color:var(--acid);padding:6px 14px;font-family:var(--display);font-size:16px;letter-spacing:.08em}
+.pack h3{font-family:var(--display);font-size:46px;text-transform:uppercase;font-weight:400;line-height:1}
+.pack .price{font-family:var(--display);font-size:76px;line-height:1;margin:22px 0 6px}
+.pack .price sup{font-size:26px;vertical-align:top;margin-left:4px}
+.pack .price small{font-size:20px;font-family:var(--mono);margin-right:6px;opacity:.7}
+.pack ul{list-style:none;margin:26px 0 34px;flex:1}
+.pack li{padding:11px 0;border-bottom:1px dashed rgba(128,128,128,.35);font-size:15px;display:flex;gap:12px;color:#c9c7c0}
+.pack li::before{content:"+";font-family:var(--display);color:var(--acid);font-size:18px;line-height:1.2}
+.pack.hot li::before{color:#000}
+.pack .btn{justify-content:center}
+.pack.hot .btn{background:#000;color:var(--acid)}
+.pack.hot .btn:hover{background:#fff;color:#000}
+.fine{margin-top:26px;color:var(--mute)}
+
+/* PROCESS */
+.proc{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:34px;height:2px;background:repeating-linear-gradient(90deg,var(--acid) 0 14px,transparent 14px 26px)}
+.step{padding:0 26px 0 0;position:relative}
+.step .dot{width:70px;height:70px;background:var(--bg2);border:2px solid var(--acid);display:grid;place-items:center;font-family:var(--display);font-size:30px;color:var(--acid);margin-bottom:26px;position:relative;transition:.3s}
+.step:hover .dot{background:var(--acid);color:#000;transform:rotate(-8deg) scale(1.08)}
+.step h4{font-family:var(--display);font-size:32px;text-transform:uppercase;font-weight:400;margin-bottom:8px}
+.step p{color:var(--mute);font-size:15px}
+
+/* STATS */
+.stats{padding:90px 0;border-block:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.stat b{display:block;font-family:var(--display);font-size:clamp(56px,7vw,110px);line-height:1;font-weight:400}
+.stat b em{font-style:normal;color:var(--acid)}
+.stat span{color:var(--mute)}
+
+/* GALLERY */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:260px;gap:14px}
+.tile{position:relative;overflow:hidden;background:#101012;border:1px solid var(--line);display:grid;place-items:center;transition:.4s}
+.tile:nth-child(1){grid-column:span 2;grid-row:span 2}
+.tile:nth-child(5){grid-column:span 2}
+.tile .car{width:92%;transition:transform .6s}
+.tile:nth-child(1) .car{width:86%}
+.tile:hover .car{transform:scale(1.08) translateX(10px)}
+.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 75%,color-mix(in srgb,var(--paint) 28%,transparent),transparent 70%)}
+.tile figcaption{position:absolute;left:14px;bottom:12px;right:14px;display:flex;justify-content:space-between;z-index:2;color:#bbb}
+.tile .hv{position:absolute;inset:0;background:var(--acid);color:#000;display:grid;place-items:center;font-family:var(--display);font-size:34px;opacity:0;transition:.3s;z-index:3;text-transform:uppercase;text-align:center;padding:10px}
+.tile:hover .hv{opacity:.94}
+.ig-cta{margin-top:40px;display:flex;justify-content:center}
+
+/* BOOKING */
+.book{background:var(--acid);color:#000;overflow:hidden}
+.book::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent 0 28px,rgba(0,0,0,.05) 28px 56px)}
+.book .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.book h2{font-size:clamp(60px,9vw,150px)}
+.book h2 span{display:block;-webkit-text-stroke:2px #000;color:transparent}
+.book p{margin-top:22px;max-width:420px;font-weight:500}
+form{background:#0b0b0c;color:var(--txt);padding:38px;display:grid;gap:18px;box-shadow:12px 12px 0 #000;transform:rotate(.6deg)}
+label{display:grid;gap:8px;color:var(--mute)}
+input,select,textarea{background:transparent;border:0;border-bottom:2px solid var(--line);color:var(--txt);font:500 17px var(--body);padding:10px 2px;outline:none;transition:.25s;border-radius:0}
+select option{background:#111}
+input:focus,select:focus,textarea:focus{border-color:var(--acid)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form .btn{justify-content:center;width:100%;margin-top:8px}
+#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,160%);background:#000;color:var(--acid);border:2px solid var(--acid);padding:16px 26px;font-family:var(--display);font-size:22px;letter-spacing:.05em;z-index:1000;transition:.5s cubic-bezier(.2,1.4,.4,1);text-transform:uppercase;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+
+/* FOOTER */
+footer{padding:90px 0 36px;overflow:hidden}
+.big{font-family:var(--display);font-size:20.5vw;line-height:.8;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px #2f2f33;white-space:nowrap;margin:60px 0 40px;transition:.4s}
+.big:hover{color:var(--acid);-webkit-text-stroke-color:var(--acid)}
+.f-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.f-grid h5{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--mute);margin-bottom:14px;text-transform:uppercase;font-weight:400}
+.f-grid li{list-style:none;margin-bottom:8px}
+.f-grid a:hover{color:var(--acid)}
+.legal{margin-top:50px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mute);gap:20px;flex-wrap:wrap}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(44px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .links{display:none;position:absolute;top:72px;left:0;right:0;background:#0b0b0c;flex-direction:column;padding:24px 28px;gap:20px;border-bottom:1px solid var(--line)}
+  .links.open{display:flex}.burger{display:block}.nav-in>.btn{display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-car .car{width:115%;margin-left:-8%}
+  .badge{top:-90px;width:100px;height:100px}
+  .svc,.pk{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;gap:40px 0}.steps::before{display:none}
+  .stats .wrap{grid-template-columns:1fr 1fr;gap:40px 20px}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:200px}
+  .tile:nth-child(5){grid-column:span 2}
+  .book .wrap{grid-template-columns:1fr;gap:40px}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .ba{aspect-ratio:4/3}.ba .layer .car{width:110%}
+  section{padding:90px 0}
+  .scroll,.coords{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo"><i></i><span>BELJIC<small>AUTO DETAILING</small></span></a>
+    <div class="links" id="links">
+      <a href="#usluge">Usluge</a>
+      <a href="#rezultat">Rezultat</a>
+      <a href="#paketi">Paketi</a>
+      <a href="#proces">Proces</a>
+      <a href="#galerija">Galerija</a>
+    </div>
+    <a href="#rezervacija" class="btn">Rezerviši</a>
+    <button class="burger" id="burger" aria-label="Meni">☰</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div id="glow"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="tag mono"><b></b> Termini otvoreni · Detailing studio</div>
+      <h1 class="disp">
+        <span>Sjaj koji</span>
+        <span class="outline">zaustavlja</span>
+        <span>ulicu<span class="acid">.</span><em class="tagline">no shortcuts!</em></span>
+      </h1>
+      <p class="lead">Dubinsko pranje, mašinsko poliranje i keramička zaštita. Tvoj auto ne izlazi od nas „opran“ — izlazi kao nov, sa slojem koji traje godinama.</p>
+      <div class="cta">
+        <a href="#rezervacija" class="btn">Zakaži termin <span>→</span></a>
+        <a href="#rezultat" class="btn ghost">Vidi razliku</a>
+      </div>
+    </div>
+    <div class="hero-car">
+      <div class="badge">
+        <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+          <text font-family="Space Mono, monospace" font-size="15" letter-spacing="5.2" fill="#f2f0ea"><textPath href="#circ">PRECISION • GLOSS • PROTECTION • </textPath></text></svg>
+        <div class="core">B</div>
+      </div>
+      <div class="floor"></div>
+      <div data-car="hero"></div>
+      <div class="swatches"><span class="mono">Boja laka</span>
+        <button class="sw on" style="--c:#d7ff00" data-c="#d7ff00" aria-label="Acid"></button>
+        <button class="sw" style="--c:#ff3d2e" data-c="#ff3d2e" aria-label="Crvena"></button>
+        <button class="sw" style="--c:#2e7bff" data-c="#2e7bff" aria-label="Plava"></button>
+        <button class="sw" style="--c:#f2f0ea" data-c="#f2f0ea" aria-label="Bela"></button>
+        <button class="sw" style="--c:#8a2be2" data-c="#8a2be2" aria-label="Ljubičasta"></button>
+      </div>
+    </div>
+  </div>
+  <div class="scroll mono"><i></i> Skroluj</div>
+  <div class="coords mono">Demo verzija / 2026<br>@beljic_autodetailing</div>
+</header>
+
+<div class="tape"><div class="track" id="t1"></div></div>
+<div class="tape alt"><div class="track" id="t2"></div></div>
+
+<section id="usluge">
+  <div class="wrap">
+    <div class="sec-h rv"><div><span class="num mono">/ 01 — Šta radimo</span><h2 class="disp">Usluge <span class="outline">bez</span><br>kompromisa</h2></div>
+      <p>Svaki auto je drugačiji. Zato svaki tretman krećemo pregledom laka, enterijera i stanja površina — pa tek onda biramo pravi proces.</p></div>
+    <div class="svc rv">
+      <div class="card"><div><span class="n">01</span><svg viewBox="0 0 64 64"><path d="M32 6c10 14 18 22 18 32a18 18 0 0 1-36 0C14 28 22 20 32 6z"/><path d="M24 40a8 8 0 0 0 8 8"/></svg></div><div><h3>Detaljno pranje</h3><p>Ručno pranje, dekontaminacija laka glinom, čišćenje felni i podvozja. Bez ogrebotina, bez vrtloga.</p></div></div>
+      <div class="card"><div><span class="n">02</span><svg viewBox="0 0 64 64"><path d="M10 44h44M16 44l4-18h24l4 18M22 26l3-12h14l3 12"/><circle cx="20" cy="50" r="4"/><circle cx="44" cy="50" r="4"/></svg></div><div><h3>Enterijer</h3><p>Dubinsko čišćenje sedišta, kože i plastike, uklanjanje mirisa i zaštita materijala.</p></div></div>
+      <div class="card"><div><span class="n">03</span><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="6"/><path d="M32 12v14M32 38v14M12 32h14M38 32h14"/></svg></div><div><h3>Poliranje</h3><p>Mašinska korekcija laka u jednom ili više koraka — uklanjamo mikro-ogrebotine i vraćamo dubinu boje.</p></div></div>
+      <div class="card"><div><span class="n">04</span><svg viewBox="0 0 64 64"><path d="M32 6l20 8v16c0 14-9 24-20 28C21 54 12 44 12 30V14z"/><path d="M23 32l7 7 12-14"/></svg></div><div><h3>Keramička zaštita</h3><p>Nano-keramika koja stvara tvrd, hidrofoban sloj. Lakše pranje, jači sjaj, višegodišnja zaštita.</p></div></div>
+      <div class="card"><div><span class="n">05</span><svg viewBox="0 0 64 64"><path d="M8 40c0-12 10-22 24-22s24 10 24 22z"/><path d="M14 40l-4 6M50 40l4 6M32 18V8"/></svg></div><div><h3>Farovi &amp; stakla</h3><p>Restauracija zamućenih farova, uklanjanje vodenog kamenca sa stakala i nano-zaštita od kiše.</p></div></div>
+      <div class="card"><div><span class="n">06</span><svg viewBox="0 0 64 64"><rect x="10" y="22" width="44" height="26" rx="3"/><path d="M18 22v-6h10v6M36 34h10M18 34h10M18 42h28"/></svg></div><div><h3>Motor &amp; detalji</h3><p>Pažljivo čišćenje motornog prostora, gume, plastike i svih onih sitnica koje prave razliku.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ba-sec" id="rezultat">
+  <div class="wrap">
+    <div class="sec-h rv"><div><span class="num mono">/ 02 — Razlika</span><h2 class="disp">Pre <span class="acid">/</span> Posle</h2></div>
+      <p>Prevuci liniju i vidi šta rade sati rada, prava hemija i strpljenje. Ilustracija — stvarni radovi su na Instagramu.</p></div>
+    <div class="ba rv" id="ba">
+      <div class="layer after"><div class="stage-lines"></div><div class="light"></div><div data-car="after" style="display:contents"></div></div>
+      <div class="layer before" id="beforeLayer"><div class="stage-lines"></div><div data-car="before" style="display:contents"></div><div class="dirt"></div></div>
+      <div class="lbl l">PRE</div><div class="lbl r">POSLE</div>
+      <div class="handle" id="handle"></div>
+    </div>
+    <div class="ba-note mono rv"><span>← Prljav, bez dubine, mat lak</span><span>Dubok sjaj, hidrofobna zaštita →</span></div>
+  </div>
+</section>
+
+<section id="paketi">
+  <div class="wrap">
+    <div class="sec-h rv"><div><span class="num mono">/ 03 — Cenovnik</span><h2 class="disp">Izaberi<br><span class="outline">svoj nivo</span></h2></div>
+      <p>Tri paketa za tri apetita. Tačnu cenu određujemo nakon pregleda — zavisi od veličine i stanja vozila.</p></div>
+    <div class="pk">
+      <div class="pack rv"><span class="mono acid">Za svaki dan</span><h3>Fresh</h3><div class="price"><small>od</small>49<sup>€</sup></div><span class="mono" style="color:var(--mute)">≈ 2–3 sata</span>
+        <ul><li>Ručno pranje spolja</li><li>Čišćenje felni i guma</li><li>Usisavanje enterijera</li><li>Dresing plastike</li></ul><a href="#rezervacija" class="btn ghost">Biram Fresh</a></div>
+      <div class="pack hot rv"><div class="ribbon">NAJTRAŽENIJI</div><span class="mono">Za one koji paze</span><h3>Showroom</h3><div class="price"><small>od</small>149<sup>€</sup></div><span class="mono">≈ 1 dan</span>
+        <ul><li>Sve iz Fresh paketa</li><li>Dekontaminacija laka glinom</li><li>Jednokoračno poliranje</li><li>Dubinsko čišćenje enterijera</li><li>Sealant zaštita 6 meseci</li></ul><a href="#rezervacija" class="btn">Biram Showroom</a></div>
+      <div class="pack rv"><span class="mono acid">Bez mane</span><h3>Elite</h3><div class="price"><small>od</small>399<sup>€</sup></div><span class="mono" style="color:var(--mute)">≈ 2–3 dana</span>
+        <ul><li>Višekoračna korekcija laka</li><li>Keramička zaštita 2–5 god.</li><li>Zaštita enterijera i stakala</li><li>Restauracija farova</li><li>Kontrola posle 30 dana</li></ul><a href="#rezervacija" class="btn ghost">Biram Elite</a></div>
+    </div>
+    <p class="fine mono rv">* Demo cene i opisi — služe samo kao primer rasporeda sajta.</p>
+  </div>
+</section>
+
+<section class="proc" id="proces">
+  <div class="wrap">
+    <div class="sec-h rv"><div><span class="num mono">/ 04 — Kako radimo</span><h2 class="disp">Proces<br><span class="outline">bez prečica</span></h2></div></div>
+    <div class="steps">
+      <div class="step rv"><div class="dot">1</div><h4>Pregled</h4><p>Svetlo, merač debljine laka, foto-dokumentacija. Znamo tačno šta radimo i zašto.</p></div>
+      <div class="step rv"><div class="dot">2</div><h4>Priprema</h4><p>Pranje, glina, uklanjanje smole i metalnih čestica. Čista podloga za sve ostalo.</p></div>
+      <div class="step rv"><div class="dot">3</div><h4>Korekcija</h4><p>Poliranje odgovarajućim pastama i padovima dok lak ne dobije dubinu.</p></div>
+      <div class="step rv"><div class="dot">4</div><h4>Zaštita</h4><p>Sealant ili keramika, final inspekcija pod svetlom i predaja — uz savete za održavanje.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat rv"><b><em data-n="500">0</em>+</b><span class="mono">Oporavljenih automobila</span></div>
+    <div class="stat rv"><b><em data-n="100">0</em>%</b><span class="mono">Ručni rad</span></div>
+    <div class="stat rv"><b><em data-n="5">0</em>★</b><span class="mono">Prosečna ocena</span></div>
+    <div class="stat rv"><b><em data-n="24">0</em>h</b><span class="mono">Odgovor na upit</span></div>
+  </div>
+</div>
+
+<section id="galerija">
+  <div class="wrap">
+    <div class="sec-h rv"><div><span class="num mono">/ 05 — Radovi</span><h2 class="disp">Sa<br><span class="outline">ulice</span></h2></div>
+      <p>Mesto za pravi portfolio. Ovde idu fotografije i reels-ovi direktno sa Instagram profila.</p></div>
+    <div class="gal rv">
+      <figure class="tile" style="--paint:#d7ff00"><div data-car></div><figcaption class="mono"><span>Projekat 01</span><span>Keramika</span></figcaption><div class="hv">Tvoja slika<br>ide ovde</div></figure>
+      <figure class="tile" style="--paint:#ff3d2e"><div data-car></div><figcaption class="mono"><span>Projekat 02</span><span>Poliranje</span></figcaption><div class="hv">Poliranje</div></figure>
+      <figure class="tile" style="--paint:#2e7bff"><div data-car></div><figcaption class="mono"><span>Projekat 03</span><span>Detailing</span></figcaption><div class="hv">Detailing</div></figure>
+      <figure class="tile" style="--paint:#f2f0ea"><div data-car></div><figcaption class="mono"><span>Projekat 04</span><span>Enterijer</span></figcaption><div class="hv">Enterijer</div></figure>
+      <figure class="tile" style="--paint:#8a2be2"><div data-car></div><figcaption class="mono"><span>Projekat 05</span><span>Full paket</span></figcaption><div class="hv">Full paket</div></figure>
+      <figure class="tile" style="--paint:#ff9a00"><div data-car></div><figcaption class="mono"><span>Projekat 06</span><span>Zaštita</span></figcaption><div class="hv">Zaštita</div></figure>
+    </div>
+    <div class="ig-cta rv"><a class="btn" href="https://www.instagram.com/beljic_autodetailing" target="_blank" rel="noopener">@beljic_autodetailing na Instagramu ↗</a></div>
+  </div>
+</section>
+
+<section class="book" id="rezervacija">
+  <div class="wrap">
+    <div class="rv">
+      <h2 class="disp">Tvoj<span>auto</span>čeka.</h2>
+      <p>Popuni formu, javljamo se u roku od 24h sa terminom i okvirnom cenom. Bez obaveza, bez čekanja u redu.</p>
+    </div>
+    <form id="form" class="rv">
+      <div class="row">
+        <label class="mono">Ime<input required placeholder="Marko M."></label>
+        <label class="mono">Telefon<input required placeholder="06x xxx xxxx"></label>
+      </div>
+      <div class="row">
+        <label class="mono">Vozilo<input required placeholder="npr. BMW 320d"></label>
+        <label class="mono">Paket<select><option>Fresh</option><option selected>Showroom</option><option>Elite</option><option>Ne znam — savetujte me</option></select></label>
+      </div>
+      <label class="mono">Napomena<textarea rows="3" placeholder="Šta te najviše muči na autu?"></textarea></label>
+      <button class="btn" type="submit">Pošalji upit →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div><a href="#top" class="logo"><i></i><span>BELJIC<small>AUTO DETAILING</small></span></a>
+        <p style="color:var(--mute);margin-top:18px;max-width:320px">Studio za detailing automobila. Preciznost, strpljenje i sjaj koji se vidi sa pola ulice.</p></div>
+      <div><h5>Navigacija</h5><ul><li><a href="#usluge">Usluge</a></li><li><a href="#paketi">Paketi</a></li><li><a href="#galerija">Galerija</a></li></ul></div>
+      <div><h5>Društvene mreže</h5><ul><li><a href="https://www.instagram.com/beljic_autodetailing" target="_blank" rel="noopener">Instagram ↗</a></li></ul></div>
+      <div><h5>Kontakt</h5><ul><li>Adresa — uskoro</li><li>Telefon — uskoro</li><li>Pon–Sub · 09–18h</li></ul></div>
+    </div>
+    <div class="big">BELJIC</div>
+    <div class="legal mono"><span>© 2026 Beljic Auto Detailing</span><span>Demo sajt — sadržaj je ilustrativan</span></div>
+  </div>
+</footer>
+<div id="toast">Upit poslat ✓ (demo)</div>
+
+<script>
+/* ---------- car svg ---------- */
+let cid=0;
+function carSVG(){
+  const id='c'+(++cid);
+  return `<svg class="car" viewBox="0 0 820 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <clipPath id="${id}"><path id="${id}b" d="M40 208C40 180 62 170 112 162L218 152C252 114 302 90 382 88L522 88C584 90 628 120 664 150L738 160C774 166 784 182 784 204L784 222L40 222Z"/></clipPath>
+    <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity=".02"/><stop offset=".55" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+    <linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="${id}w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3138"/><stop offset="1" stop-color="#0c0f12"/></linearGradient>
+  </defs>
+  <ellipse cx="412" cy="252" rx="380" ry="16" fill="#000" opacity=".55"/>
+  <use href="#${id}b" class="paint"/>
+  <path class="paint" d="M40 208C40 180 62 170 112 162L218 152C252 114 302 90 382 88L522 88C584 90 628 120 664 150L738 160C774 166 784 182 784 204L784 222L40 222Z"/>
+  <path d="M40 208C40 180 62 170 112 162L218 152C252 114 302 90 382 88L522 88C584 90 628 120 664 150L738 160C774 166 784 182 784 204L784 222L40 222Z" fill="url(#${id}g)"/>
+  <path d="M250 150C278 120 312 106 380 104L438 104L438 150Z" fill="url(#${id}w)"/>
+  <path d="M458 104L520 104C560 106 596 126 626 150L458 150Z" fill="url(#${id}w)"/>
+  <path d="M446 104V204" stroke="#000" stroke-opacity=".5" stroke-width="3"/>
+  <path d="M130 194H770" stroke="#000" stroke-opacity=".35" stroke-width="2"/>
+  <rect x="392" y="174" width="22" height="6" rx="3" fill="#000" opacity=".5"/>
+  <path d="M742 176h30c4 0 8 6 8 14h-38z" fill="#fff" opacity=".95"/>
+  <path d="M44 184h26c4 0 6 10 6 18H44z" fill="#ff2b2b"/>
+  <g clip-path="url(#${id})"><rect class="sweep" x="0" y="60" width="140" height="200" fill="url(#${id}s)" transform="skewX(-22)" opacity=".7"/></g>
+  <g>
+    <circle cx="190" cy="222" r="58" fill="#0b0b0c"/><circle cx="190" cy="222" r="46" fill="#151516"/><circle cx="190" cy="222" r="30" fill="#b9bcc2"/><circle cx="190" cy="222" r="30" fill="none" stroke="#555" stroke-width="3" stroke-dasharray="4 8"/><circle cx="190" cy="222" r="9" fill="#222"/>
+    <circle cx="640" cy="222" r="58" fill="#0b0b0c"/><circle cx="640" cy="222" r="46" fill="#151516"/><circle cx="640" cy="222" r="30" fill="#b9bcc2"/><circle cx="640" cy="222" r="30" fill="none" stroke="#555" stroke-width="3" stroke-dasharray="4 8"/><circle cx="640" cy="222" r="9" fill="#222"/>
+  </g></svg>`;
+}
+document.querySelectorAll('[data-car]').forEach(el=>el.innerHTML=carSVG());
+
+/* ---------- tapes ---------- */
+const w1=['Keramička zaštita','Mašinsko poliranje','Dubinsko čišćenje','Korekcija laka','Restauracija farova','Ručni rad'];
+const w2=['Beljic Auto Detailing','Sjaj koji zaustavlja ulicu','Preciznost','Strpljenje','Zaštita'];
+const fill=(el,a)=>{const h=[...a,...a].map(t=>`<span>${t}</span>`).join('');el.innerHTML=h+h};
+fill(document.getElementById('t1'),w1);fill(document.getElementById('t2'),w2);
+
+/* ---------- nav ---------- */
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>30),{passive:true});
+const links=document.getElementById('links');
+document.getElementById('burger').onclick=()=>links.classList.toggle('open');
+links.addEventListener('click',()=>links.classList.remove('open'));
+
+/* ---------- hero glow + swatches ---------- */
+const hero=document.querySelector('.hero'),glow=document.getElementById('glow');
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();glow.style.left=(e.clientX-r.left)+'px';glow.style.top=(e.clientY-r.top)+'px'});
+document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.sw').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  hero.querySelector('.hero-car').style.setProperty('--paint',b.dataset.c);
+});
+
+/* ---------- before/after ---------- */
+const ba=document.getElementById('ba'),bl=document.getElementById('beforeLayer'),hd=document.getElementById('handle');
+ba.style.setProperty('--paint','#d7ff00');
+bl.style.setProperty('--paint','#6d6f63');
+let drag=false;
+function setPos(x){const r=ba.getBoundingClientRect();let p=Math.max(0,Math.min(100,(x-r.left)/r.width*100));
+  hd.style.left=p+'%';bl.style.clipPath=`inset(0 ${100-p}% 0 0)`}
+ba.addEventListener('pointerdown',e=>{drag=true;ba.setPointerCapture(e.pointerId);setPos(e.clientX)});
+ba.addEventListener('pointermove',e=>{if(drag)setPos(e.clientX)});
+['pointerup','pointercancel'].forEach(t=>ba.addEventListener(t,()=>drag=false));
+/* intro wiggle */
+let t0=null;const io0=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&!t0){t0=1;let s=performance.now();
+  const f=n=>{const k=(n-s)/1600;if(k<1){const r=ba.getBoundingClientRect();setPos(r.left+r.width*(.5+.28*Math.sin(k*Math.PI*2)*(1-k)));requestAnimationFrame(f)}};requestAnimationFrame(f)}}),{threshold:.6});
+io0.observe(ba);
+
+/* ---------- reveal + counters ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io2.unobserve(e.target);
+  const to=+e.target.dataset.n,s=performance.now();const f=n=>{const k=Math.min(1,(n-s)/1400);e.target.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(el=>io2.observe(el));
+
+/* ---------- form ---------- */
+const toast=document.getElementById('toast');
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();e.target.reset();toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),3200)});
+</script>
+</body>
+</html>
